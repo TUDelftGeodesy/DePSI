@@ -1,0 +1,2855 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://tudelftgeodesy.github.io/DePSI_group/0.2/api/classification/">
+      
+      
+        <link rel="prev" href="../../usages/dtd_selection/">
+      
+      
+        <link rel="next" href="../arc_estimation/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>depsi.classification - DePSI: Delft PS-InSAR processing package</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="white">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#depsi.classification.ps_selection" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="DePSI: Delft PS-InSAR processing package" class="md-header__button md-logo" aria-label="DePSI: Delft PS-InSAR processing package" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            DePSI: Delft PS-InSAR processing package
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              depsi.classification
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="white"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="pink"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/TUDelftGeodesy/DePSI_group" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    DePSI_group
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  About DePSI
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../installation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Install DePSI
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../usages/depsi_workflow/" class="md-tabs__link">
+          
+  
+  
+  Usage
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+  
+  API Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../CONTRIBUTING/" class="md-tabs__link">
+          
+  
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../notebooks/demo_depsi_full/" class="md-tabs__link">
+          
+  
+  
+  Example Notebooks
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../CHANGELOG/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Changelog
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="DePSI: Delft PS-InSAR processing package" class="md-nav__button md-logo" aria-label="DePSI: Delft PS-InSAR processing package" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    DePSI: Delft PS-InSAR processing package
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/TUDelftGeodesy/DePSI_group" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    DePSI_group
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About DePSI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install DePSI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Usage
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usages/depsi_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DePSI Workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usages/start_depsi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Starting with a coregistered stack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usages/ps_selection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PS selection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usages/network/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network estimation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usages/aps_estimation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atmospheric phase screen estimation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usages/densification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Densification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usages/visualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visualization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usages/geocoding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geo-coding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usages/postprocessing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Post-processing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usages/contextual_information/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Add Contextual information
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usages/ds_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS selection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usages/dtd_selection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Designate-targets selection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    depsi.classification
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    depsi.classification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#depsi.classification.ps_selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ps_selection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#depsi.classification.network_stm_selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        network_stm_selection
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../arc_estimation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    depsi.arc_estimation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    depsi.network
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../atmosphere_estimation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    depsi.atmosphere_estimation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../densification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    depsi.densification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contextual_information/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    depsi.contextual_information
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../transformations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    depsi.transformations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../io/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    depsi.io
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../visualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    depsi.visualization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CONTRIBUTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dev_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practical info for developers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CODE_OF_CONDUCT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Code of conduct
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Example Notebooks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Example Notebooks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notebooks/demo_depsi_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Demo of a simplified DePSI processing workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notebooks/demo_get_and_add_contextualinformation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Demo: getting and adding contextual information to an STM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notebooks/demo_sarxarray_and_stmtools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SARXarray and STMTools: Dependencies of DePSI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CHANGELOG/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#depsi.classification.ps_selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ps_selection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#depsi.classification.network_stm_selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        network_stm_selection
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+
+
+
+                  
+
+
+  
+  
+
+
+  <h1>depsi.classification</h1>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="depsi.classification.ps_selection" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">depsi</span><span class="o">.</span><span class="n">classification</span><span class="o">.</span><span class="n">ps_selection</span><span class="p">(</span><span class="n">slcs</span><span class="p">,</span> <span class="n">threshold</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'nad'</span><span class="p">,</span> <span class="n">output_chunks</span><span class="o">=</span><span class="mi">10000</span><span class="p">,</span> <span class="n">mem_persist</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">ps_selection_start_date</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ps_selection_end_date</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents first">
+
+        <p>Select Persistent Scatterers (PS) from an SLC stack, and return a Space-Time Matrix.</p>
+<p>The selection method is defined by <code>method</code> and <code>threshold</code>.
+The selected pixels will be reshaped to (space, time), where <code>space</code> is the number of selected pixels.
+The unselected pixels will be discarded.
+The original <code>azimuth</code> and <code>range</code> coordinates will be persisted.
+The computed NAD or NMAD will be added to the output dataset as a new variable. It can be persisted in
+memory if <code>mem_persist</code> is True.
+The original time axis will be preserved in all cases. If <code>ps_selection_start_date</code> and <code>ps_selection_end_date</code>
+are provided, the selection will only use the images in the provided time window. However, the full time axis
+will be preserved and returned. In this case, the layers <code>time_selection_nmad</code> / <code>time_selection_nad</code> and
+<code>full_ts_nmad</code> / <code>full_ts_nad</code> are thus different.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>slcs</code>
+            </td>
+            <td>
+                  <code><span title="xarray.Dataset">Dataset</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Input SLC stack. It should have the following dimensions: ("azimuth", "range", "time").
+There should be a <code>amplitude</code> variable in the dataset.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>threshold</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Threshold value for selection for "nad" / "nmad".</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>method</code>
+            </td>
+            <td>
+                  <code><span title="typing.Literal">Literal</span>[&#39;nad&#39;, &#39;nmad&#39;]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Method of selection, by default "nad".
+- "nad": Normalized Amplitude Dispersion
+- "nmad": Normalized median absolute deviation</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;nad&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>output_chunks</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Chunk size in the <code>space</code> dimension, by default 10000</p>
+              </div>
+            </td>
+            <td>
+                  <code>10000</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>mem_persist</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If true persist the NAD or NMAD in memory, by default False.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>ps_selection_start_date</code>
+            </td>
+            <td>
+                  <code><span title="datetime.datetime">datetime</span> | <span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the start date of the time window to be used for the ps_selection, in one of three formats:
+- datetime object
+- str object, formatted as YYYYMMDD
+- None, no cropping in time requested for the ps_selection (default)</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>ps_selection_end_date</code>
+            </td>
+            <td>
+                  <code><span title="datetime.datetime">datetime</span> | <span title="str">str</span> | <span title="int">int</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the end date of the time window to be used for the ps_selection, in one of four formats:
+- datetime object
+- str object, formatted as YYYYMMDD
+- int object, which is interpreted as the number of images intended in the crop (including the start date). If
+    more images are requested than exist since the start date, all images from start_date until the last image
+    are provided.
+- None, no cropping in time requested for the ps_selection (default)</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="xarray.Dataset">Dataset</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Selected STM, in form of an xarray.Dataset with dimensions:
+- space ( # PS selected)
+- time ( # epochs of input dataset)
+with coordinates:
+- time: epoch in np.datetime64 format
+- space: index of the PS
+- azimuth: azimuth coordinate of the PS
+- range: range coordinate of the PS
+with attributes:
+- ps_selection_start_date: the epoch of the first image used for the PS selection
+- ps_selection_end_date: the epoch of the last image used for the PS selection
+with variables:
+- h2ph (space, time): the height to phase conversion
+- lat (space): latitude of the PS
+- lon (space): longitude of the PS
+- complex (space, time): the complex value of the PS at each epoch
+- amplitude (space, time): the amplitude of the PS at each epoch
+- phase (space, time): the phase of the PS at each epoch
+- time_selection_nad / time_selection_nmad (space): the value used for selection of the PS, dependent on method
+- full_ts_nad (space): the Normalized Amplitude Dispersion of the PS
+- full_ts_nmad (space): the Normalized Median Amplitude Dispersion of the PS
+- pnt_class (space): 1 for all selected PS</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="NotImplementedError">NotImplementedError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Raised when an unsupported method is provided.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>depsi/classification.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-234">234</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-235">235</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-236">236</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-237">237</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-238">238</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-239">239</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-240">240</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-241">241</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-242">242</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-243">243</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-244">244</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-245">245</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-246">246</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-247">247</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-248">248</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-249">249</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-250">250</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-251">251</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-252">252</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-253">253</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-254">254</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-255">255</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-256">256</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-257">257</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-258">258</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-259">259</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-260">260</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-261">261</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-262">262</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-263">263</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-264">264</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-265">265</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-266">266</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-267">267</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-268">268</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-269">269</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-270">270</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-271">271</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-272">272</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-273">273</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-274">274</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-275">275</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-276">276</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-277">277</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-278">278</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-279">279</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-280">280</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-281">281</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-282">282</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-283">283</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-284">284</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-285">285</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-286">286</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-287">287</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-288">288</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-289">289</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-290">290</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-291">291</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-292">292</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-293">293</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-294">294</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-295">295</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-296">296</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-297">297</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-298">298</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-299">299</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-300">300</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-301">301</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-302">302</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-303">303</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-304">304</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-305">305</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-306">306</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-307">307</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-308">308</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-309">309</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-310">310</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-311">311</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-312">312</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-313">313</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-314">314</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-315">315</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-316">316</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-317">317</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-318">318</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-319">319</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-320">320</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-321">321</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-322">322</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-323">323</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-324">324</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-325">325</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-326">326</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-327">327</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-328">328</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-329">329</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-330">330</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-331">331</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-332">332</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-333">333</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-334">334</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-335">335</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-336">336</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-337">337</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-338">338</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-339">339</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-340">340</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-341">341</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-342">342</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-343">343</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-344">344</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-345">345</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-346">346</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-347">347</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-348">348</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-349">349</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-350">350</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-351">351</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-352">352</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-353">353</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-354">354</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-355">355</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-356">356</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-357">357</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-358">358</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-359">359</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-360">360</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-361">361</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-362">362</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-363">363</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-364">364</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-365">365</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-366">366</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-367">367</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-368">368</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-369">369</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-370">370</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-371">371</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-372">372</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-373">373</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-374">374</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-375">375</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-376">376</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-377">377</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-378">378</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-379">379</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-380">380</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-381">381</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-382">382</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-383">383</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-384">384</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-385">385</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-386">386</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-387">387</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-388">388</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-389">389</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-390">390</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-391">391</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-392">392</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-393">393</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-394">394</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-395">395</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-396">396</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-397">397</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-398">398</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-399">399</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-400">400</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-401">401</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-402">402</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-403">403</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-404">404</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-405">405</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-406">406</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-407">407</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-408">408</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-409">409</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-410">410</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-411">411</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-412">412</a></span>
+<span class="normal"><a href="#depsi.classification.ps_selection--source--__codelineno-0-413">413</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="depsi.classification.ps_selection--source--__codelineno-0-234" name="depsi.classification.ps_selection--source--__codelineno-0-234"></a><span class="k">def</span><span class="w"> </span><span class="nf">ps_selection</span><span class="p">(</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-235" name="depsi.classification.ps_selection--source--__codelineno-0-235"></a>    <span class="n">slcs</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">,</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-236" name="depsi.classification.ps_selection--source--__codelineno-0-236"></a>    <span class="n">threshold</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-237" name="depsi.classification.ps_selection--source--__codelineno-0-237"></a>    <span class="n">method</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"nad"</span><span class="p">,</span> <span class="s2">"nmad"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"nad"</span><span class="p">,</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-238" name="depsi.classification.ps_selection--source--__codelineno-0-238"></a>    <span class="n">output_chunks</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10000</span><span class="p">,</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-239" name="depsi.classification.ps_selection--source--__codelineno-0-239"></a>    <span class="n">mem_persist</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-240" name="depsi.classification.ps_selection--source--__codelineno-0-240"></a>    <span class="n">ps_selection_start_date</span><span class="p">:</span> <span class="n">datetime</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-241" name="depsi.classification.ps_selection--source--__codelineno-0-241"></a>    <span class="n">ps_selection_end_date</span><span class="p">:</span> <span class="n">datetime</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-242" name="depsi.classification.ps_selection--source--__codelineno-0-242"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">:</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-243" name="depsi.classification.ps_selection--source--__codelineno-0-243"></a><span class="w">    </span><span class="sd">"""Select Persistent Scatterers (PS) from an SLC stack, and return a Space-Time Matrix.</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-244" name="depsi.classification.ps_selection--source--__codelineno-0-244"></a>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-245" name="depsi.classification.ps_selection--source--__codelineno-0-245"></a><span class="sd">    The selection method is defined by `method` and `threshold`.</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-246" name="depsi.classification.ps_selection--source--__codelineno-0-246"></a><span class="sd">    The selected pixels will be reshaped to (space, time), where `space` is the number of selected pixels.</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-247" name="depsi.classification.ps_selection--source--__codelineno-0-247"></a><span class="sd">    The unselected pixels will be discarded.</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-248" name="depsi.classification.ps_selection--source--__codelineno-0-248"></a><span class="sd">    The original `azimuth` and `range` coordinates will be persisted.</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-249" name="depsi.classification.ps_selection--source--__codelineno-0-249"></a><span class="sd">    The computed NAD or NMAD will be added to the output dataset as a new variable. It can be persisted in</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-250" name="depsi.classification.ps_selection--source--__codelineno-0-250"></a><span class="sd">    memory if `mem_persist` is True.</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-251" name="depsi.classification.ps_selection--source--__codelineno-0-251"></a><span class="sd">    The original time axis will be preserved in all cases. If `ps_selection_start_date` and `ps_selection_end_date`</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-252" name="depsi.classification.ps_selection--source--__codelineno-0-252"></a><span class="sd">    are provided, the selection will only use the images in the provided time window. However, the full time axis</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-253" name="depsi.classification.ps_selection--source--__codelineno-0-253"></a><span class="sd">    will be preserved and returned. In this case, the layers `time_selection_nmad` / `time_selection_nad` and</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-254" name="depsi.classification.ps_selection--source--__codelineno-0-254"></a><span class="sd">    `full_ts_nmad` / `full_ts_nad` are thus different.</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-255" name="depsi.classification.ps_selection--source--__codelineno-0-255"></a>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-256" name="depsi.classification.ps_selection--source--__codelineno-0-256"></a><span class="sd">    Parameters</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-257" name="depsi.classification.ps_selection--source--__codelineno-0-257"></a><span class="sd">    ----------</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-258" name="depsi.classification.ps_selection--source--__codelineno-0-258"></a><span class="sd">    slcs : xr.Dataset</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-259" name="depsi.classification.ps_selection--source--__codelineno-0-259"></a><span class="sd">        Input SLC stack. It should have the following dimensions: ("azimuth", "range", "time").</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-260" name="depsi.classification.ps_selection--source--__codelineno-0-260"></a><span class="sd">        There should be a `amplitude` variable in the dataset.</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-261" name="depsi.classification.ps_selection--source--__codelineno-0-261"></a><span class="sd">    threshold : float</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-262" name="depsi.classification.ps_selection--source--__codelineno-0-262"></a><span class="sd">        Threshold value for selection for "nad" / "nmad".</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-263" name="depsi.classification.ps_selection--source--__codelineno-0-263"></a><span class="sd">    method : Literal["nad", "nmad"], optional</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-264" name="depsi.classification.ps_selection--source--__codelineno-0-264"></a><span class="sd">        Method of selection, by default "nad".</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-265" name="depsi.classification.ps_selection--source--__codelineno-0-265"></a><span class="sd">        - "nad": Normalized Amplitude Dispersion</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-266" name="depsi.classification.ps_selection--source--__codelineno-0-266"></a><span class="sd">        - "nmad": Normalized median absolute deviation</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-267" name="depsi.classification.ps_selection--source--__codelineno-0-267"></a><span class="sd">    output_chunks : int, optional</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-268" name="depsi.classification.ps_selection--source--__codelineno-0-268"></a><span class="sd">        Chunk size in the `space` dimension, by default 10000</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-269" name="depsi.classification.ps_selection--source--__codelineno-0-269"></a><span class="sd">    mem_persist : bool, optional</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-270" name="depsi.classification.ps_selection--source--__codelineno-0-270"></a><span class="sd">        If true persist the NAD or NMAD in memory, by default False.</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-271" name="depsi.classification.ps_selection--source--__codelineno-0-271"></a><span class="sd">    ps_selection_start_date : datetime | str | None, optional</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-272" name="depsi.classification.ps_selection--source--__codelineno-0-272"></a><span class="sd">        the start date of the time window to be used for the ps_selection, in one of three formats:</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-273" name="depsi.classification.ps_selection--source--__codelineno-0-273"></a><span class="sd">        - datetime object</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-274" name="depsi.classification.ps_selection--source--__codelineno-0-274"></a><span class="sd">        - str object, formatted as YYYYMMDD</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-275" name="depsi.classification.ps_selection--source--__codelineno-0-275"></a><span class="sd">        - None, no cropping in time requested for the ps_selection (default)</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-276" name="depsi.classification.ps_selection--source--__codelineno-0-276"></a><span class="sd">    ps_selection_end_date : datetime | str | int | None, optional</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-277" name="depsi.classification.ps_selection--source--__codelineno-0-277"></a><span class="sd">        the end date of the time window to be used for the ps_selection, in one of four formats:</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-278" name="depsi.classification.ps_selection--source--__codelineno-0-278"></a><span class="sd">        - datetime object</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-279" name="depsi.classification.ps_selection--source--__codelineno-0-279"></a><span class="sd">        - str object, formatted as YYYYMMDD</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-280" name="depsi.classification.ps_selection--source--__codelineno-0-280"></a><span class="sd">        - int object, which is interpreted as the number of images intended in the crop (including the start date). If</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-281" name="depsi.classification.ps_selection--source--__codelineno-0-281"></a><span class="sd">            more images are requested than exist since the start date, all images from start_date until the last image</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-282" name="depsi.classification.ps_selection--source--__codelineno-0-282"></a><span class="sd">            are provided.</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-283" name="depsi.classification.ps_selection--source--__codelineno-0-283"></a><span class="sd">        - None, no cropping in time requested for the ps_selection (default)</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-284" name="depsi.classification.ps_selection--source--__codelineno-0-284"></a>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-285" name="depsi.classification.ps_selection--source--__codelineno-0-285"></a><span class="sd">    Returns</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-286" name="depsi.classification.ps_selection--source--__codelineno-0-286"></a><span class="sd">    -------</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-287" name="depsi.classification.ps_selection--source--__codelineno-0-287"></a><span class="sd">    xr.Dataset</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-288" name="depsi.classification.ps_selection--source--__codelineno-0-288"></a><span class="sd">        Selected STM, in form of an xarray.Dataset with dimensions:</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-289" name="depsi.classification.ps_selection--source--__codelineno-0-289"></a><span class="sd">        - space ( # PS selected)</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-290" name="depsi.classification.ps_selection--source--__codelineno-0-290"></a><span class="sd">        - time ( # epochs of input dataset)</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-291" name="depsi.classification.ps_selection--source--__codelineno-0-291"></a><span class="sd">        with coordinates:</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-292" name="depsi.classification.ps_selection--source--__codelineno-0-292"></a><span class="sd">        - time: epoch in np.datetime64 format</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-293" name="depsi.classification.ps_selection--source--__codelineno-0-293"></a><span class="sd">        - space: index of the PS</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-294" name="depsi.classification.ps_selection--source--__codelineno-0-294"></a><span class="sd">        - azimuth: azimuth coordinate of the PS</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-295" name="depsi.classification.ps_selection--source--__codelineno-0-295"></a><span class="sd">        - range: range coordinate of the PS</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-296" name="depsi.classification.ps_selection--source--__codelineno-0-296"></a><span class="sd">        with attributes:</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-297" name="depsi.classification.ps_selection--source--__codelineno-0-297"></a><span class="sd">        - ps_selection_start_date: the epoch of the first image used for the PS selection</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-298" name="depsi.classification.ps_selection--source--__codelineno-0-298"></a><span class="sd">        - ps_selection_end_date: the epoch of the last image used for the PS selection</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-299" name="depsi.classification.ps_selection--source--__codelineno-0-299"></a><span class="sd">        with variables:</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-300" name="depsi.classification.ps_selection--source--__codelineno-0-300"></a><span class="sd">        - h2ph (space, time): the height to phase conversion</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-301" name="depsi.classification.ps_selection--source--__codelineno-0-301"></a><span class="sd">        - lat (space): latitude of the PS</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-302" name="depsi.classification.ps_selection--source--__codelineno-0-302"></a><span class="sd">        - lon (space): longitude of the PS</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-303" name="depsi.classification.ps_selection--source--__codelineno-0-303"></a><span class="sd">        - complex (space, time): the complex value of the PS at each epoch</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-304" name="depsi.classification.ps_selection--source--__codelineno-0-304"></a><span class="sd">        - amplitude (space, time): the amplitude of the PS at each epoch</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-305" name="depsi.classification.ps_selection--source--__codelineno-0-305"></a><span class="sd">        - phase (space, time): the phase of the PS at each epoch</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-306" name="depsi.classification.ps_selection--source--__codelineno-0-306"></a><span class="sd">        - time_selection_nad / time_selection_nmad (space): the value used for selection of the PS, dependent on method</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-307" name="depsi.classification.ps_selection--source--__codelineno-0-307"></a><span class="sd">        - full_ts_nad (space): the Normalized Amplitude Dispersion of the PS</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-308" name="depsi.classification.ps_selection--source--__codelineno-0-308"></a><span class="sd">        - full_ts_nmad (space): the Normalized Median Amplitude Dispersion of the PS</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-309" name="depsi.classification.ps_selection--source--__codelineno-0-309"></a><span class="sd">        - pnt_class (space): 1 for all selected PS</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-310" name="depsi.classification.ps_selection--source--__codelineno-0-310"></a>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-311" name="depsi.classification.ps_selection--source--__codelineno-0-311"></a><span class="sd">    Raises</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-312" name="depsi.classification.ps_selection--source--__codelineno-0-312"></a><span class="sd">    ------</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-313" name="depsi.classification.ps_selection--source--__codelineno-0-313"></a><span class="sd">    NotImplementedError</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-314" name="depsi.classification.ps_selection--source--__codelineno-0-314"></a><span class="sd">        Raised when an unsupported method is provided.</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-315" name="depsi.classification.ps_selection--source--__codelineno-0-315"></a><span class="sd">    """</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-316" name="depsi.classification.ps_selection--source--__codelineno-0-316"></a>    <span class="c1"># define the PS selection functions based on the method. This is in the function since it requires</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-317" name="depsi.classification.ps_selection--source--__codelineno-0-317"></a>    <span class="c1"># _nad_block and _nmad_block to already be defined.</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-318" name="depsi.classification.ps_selection--source--__codelineno-0-318"></a>    <span class="n">ps_selection_functions</span> <span class="o">=</span> <span class="p">{</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-319" name="depsi.classification.ps_selection--source--__codelineno-0-319"></a>        <span class="s2">"nad"</span><span class="p">:</span> <span class="n">_nad_block</span><span class="p">,</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-320" name="depsi.classification.ps_selection--source--__codelineno-0-320"></a>        <span class="s2">"nmad"</span><span class="p">:</span> <span class="n">_nmad_block</span><span class="p">,</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-321" name="depsi.classification.ps_selection--source--__codelineno-0-321"></a>    <span class="p">}</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-322" name="depsi.classification.ps_selection--source--__codelineno-0-322"></a>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-323" name="depsi.classification.ps_selection--source--__codelineno-0-323"></a>    <span class="c1"># Make sure there is no temporal chunk</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-324" name="depsi.classification.ps_selection--source--__codelineno-0-324"></a>    <span class="c1"># since later a block function assumes all temporal data is available in a spatial block</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-325" name="depsi.classification.ps_selection--source--__codelineno-0-325"></a>    <span class="n">slcs</span> <span class="o">=</span> <span class="n">slcs</span><span class="o">.</span><span class="n">chunk</span><span class="p">({</span><span class="s2">"time"</span><span class="p">:</span> <span class="o">-</span><span class="mi">1</span><span class="p">})</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-326" name="depsi.classification.ps_selection--source--__codelineno-0-326"></a>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-327" name="depsi.classification.ps_selection--source--__codelineno-0-327"></a>    <span class="c1"># Apply the time crop for the SLC selection if requested</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-328" name="depsi.classification.ps_selection--source--__codelineno-0-328"></a>    <span class="k">if</span> <span class="n">ps_selection_start_date</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-329" name="depsi.classification.ps_selection--source--__codelineno-0-329"></a>        <span class="n">selection_slcs</span> <span class="o">=</span> <span class="n">crop_slc_spacetime</span><span class="p">(</span><span class="n">slcs</span><span class="p">,</span> <span class="n">start_date</span><span class="o">=</span><span class="n">ps_selection_start_date</span><span class="p">,</span> <span class="n">end_date</span><span class="o">=</span><span class="n">ps_selection_end_date</span><span class="p">)</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-330" name="depsi.classification.ps_selection--source--__codelineno-0-330"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-331" name="depsi.classification.ps_selection--source--__codelineno-0-331"></a>        <span class="n">selection_slcs</span> <span class="o">=</span> <span class="n">slcs</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-332" name="depsi.classification.ps_selection--source--__codelineno-0-332"></a>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-333" name="depsi.classification.ps_selection--source--__codelineno-0-333"></a>    <span class="k">if</span> <span class="n">method</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ps_selection_functions</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-334" name="depsi.classification.ps_selection--source--__codelineno-0-334"></a>        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Know methods </span><span class="si">{</span><span class="n">ps_selection_functions</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span><span class="si">}</span><span class="s2"> but </span><span class="si">{</span><span class="n">method</span><span class="si">}</span><span class="s2"> was requested!"</span><span class="p">)</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-335" name="depsi.classification.ps_selection--source--__codelineno-0-335"></a>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-336" name="depsi.classification.ps_selection--source--__codelineno-0-336"></a>    <span class="c1"># Calculate the selection mask</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-337" name="depsi.classification.ps_selection--source--__codelineno-0-337"></a>    <span class="n">nad_nmad</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">map_blocks</span><span class="p">(</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-338" name="depsi.classification.ps_selection--source--__codelineno-0-338"></a>        <span class="n">ps_selection_functions</span><span class="p">[</span><span class="n">method</span><span class="p">],</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-339" name="depsi.classification.ps_selection--source--__codelineno-0-339"></a>        <span class="n">selection_slcs</span><span class="p">[</span><span class="s2">"amplitude"</span><span class="p">],</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-340" name="depsi.classification.ps_selection--source--__codelineno-0-340"></a>        <span class="n">template</span><span class="o">=</span><span class="n">selection_slcs</span><span class="p">[</span><span class="s2">"amplitude"</span><span class="p">]</span><span class="o">.</span><span class="n">isel</span><span class="p">(</span><span class="n">time</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">drop_vars</span><span class="p">(</span><span class="s2">"time"</span><span class="p">),</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-341" name="depsi.classification.ps_selection--source--__codelineno-0-341"></a>    <span class="p">)</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-342" name="depsi.classification.ps_selection--source--__codelineno-0-342"></a>    <span class="n">nad_nmad</span> <span class="o">=</span> <span class="n">nad_nmad</span><span class="o">.</span><span class="n">compute</span><span class="p">()</span> <span class="k">if</span> <span class="n">mem_persist</span> <span class="k">else</span> <span class="n">nad_nmad</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-343" name="depsi.classification.ps_selection--source--__codelineno-0-343"></a>    <span class="n">slcs</span> <span class="o">=</span> <span class="n">slcs</span><span class="o">.</span><span class="n">assign</span><span class="p">({</span><span class="sa">f</span><span class="s2">"time_selection_</span><span class="si">{</span><span class="n">method</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="n">nad_nmad</span><span class="p">})</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-344" name="depsi.classification.ps_selection--source--__codelineno-0-344"></a>    <span class="n">mask</span> <span class="o">=</span> <span class="n">nad_nmad</span> <span class="o">&lt;</span> <span class="n">threshold</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-345" name="depsi.classification.ps_selection--source--__codelineno-0-345"></a>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-346" name="depsi.classification.ps_selection--source--__codelineno-0-346"></a>    <span class="c1"># Get the 1D index on space dimension</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-347" name="depsi.classification.ps_selection--source--__codelineno-0-347"></a>    <span class="n">mask_1d</span> <span class="o">=</span> <span class="n">mask</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">space</span><span class="o">=</span><span class="p">(</span><span class="s2">"azimuth"</span><span class="p">,</span> <span class="s2">"range"</span><span class="p">))</span><span class="o">.</span><span class="n">drop_vars</span><span class="p">([</span><span class="s2">"azimuth"</span><span class="p">,</span> <span class="s2">"range"</span><span class="p">,</span> <span class="s2">"space"</span><span class="p">])</span>  <span class="c1"># Drop multi-index coords</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-348" name="depsi.classification.ps_selection--source--__codelineno-0-348"></a>    <span class="n">index</span> <span class="o">=</span> <span class="n">mask_1d</span><span class="p">[</span><span class="s2">"space"</span><span class="p">]</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">mask_1d</span><span class="o">.</span><span class="n">compute</span><span class="p">(),</span> <span class="n">other</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># Evaluate the 1D mask to index</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-349" name="depsi.classification.ps_selection--source--__codelineno-0-349"></a>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-350" name="depsi.classification.ps_selection--source--__codelineno-0-350"></a>    <span class="c1"># Reshape from Stack ("azimuth", "range", "time") to Space-Time Matrix  ("space", "time")</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-351" name="depsi.classification.ps_selection--source--__codelineno-0-351"></a>    <span class="n">stacked</span> <span class="o">=</span> <span class="n">slcs</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">space</span><span class="o">=</span><span class="p">(</span><span class="s2">"azimuth"</span><span class="p">,</span> <span class="s2">"range"</span><span class="p">))</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-352" name="depsi.classification.ps_selection--source--__codelineno-0-352"></a>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-353" name="depsi.classification.ps_selection--source--__codelineno-0-353"></a>    <span class="c1"># Drop multi-index coords for space coordinates</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-354" name="depsi.classification.ps_selection--source--__codelineno-0-354"></a>    <span class="c1"># This will also azimuth and range coordinates, as they are part of the multi-index coordinates</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-355" name="depsi.classification.ps_selection--source--__codelineno-0-355"></a>    <span class="n">stm</span> <span class="o">=</span> <span class="n">stacked</span><span class="o">.</span><span class="n">drop_vars</span><span class="p">([</span><span class="s2">"space"</span><span class="p">,</span> <span class="s2">"azimuth"</span><span class="p">,</span> <span class="s2">"range"</span><span class="p">])</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-356" name="depsi.classification.ps_selection--source--__codelineno-0-356"></a>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-357" name="depsi.classification.ps_selection--source--__codelineno-0-357"></a>    <span class="c1"># Assign a continuous index the space dimension</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-358" name="depsi.classification.ps_selection--source--__codelineno-0-358"></a>    <span class="c1"># Assign azimuth and range back as coordinates</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-359" name="depsi.classification.ps_selection--source--__codelineno-0-359"></a>    <span class="n">stm</span> <span class="o">=</span> <span class="n">stm</span><span class="o">.</span><span class="n">assign_coords</span><span class="p">(</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-360" name="depsi.classification.ps_selection--source--__codelineno-0-360"></a>        <span class="p">{</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-361" name="depsi.classification.ps_selection--source--__codelineno-0-361"></a>            <span class="s2">"space"</span><span class="p">:</span> <span class="p">([</span><span class="s2">"space"</span><span class="p">],</span> <span class="nb">range</span><span class="p">(</span><span class="n">stm</span><span class="o">.</span><span class="n">sizes</span><span class="p">[</span><span class="s2">"space"</span><span class="p">])),</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-362" name="depsi.classification.ps_selection--source--__codelineno-0-362"></a>            <span class="s2">"azimuth"</span><span class="p">:</span> <span class="p">([</span><span class="s2">"space"</span><span class="p">],</span> <span class="n">stacked</span><span class="p">[</span><span class="s2">"azimuth"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">),</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-363" name="depsi.classification.ps_selection--source--__codelineno-0-363"></a>            <span class="s2">"range"</span><span class="p">:</span> <span class="p">([</span><span class="s2">"space"</span><span class="p">],</span> <span class="n">stacked</span><span class="p">[</span><span class="s2">"range"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">),</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-364" name="depsi.classification.ps_selection--source--__codelineno-0-364"></a>        <span class="p">}</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-365" name="depsi.classification.ps_selection--source--__codelineno-0-365"></a>    <span class="p">)</span>  <span class="c1"># keep azimuth and range as coordinates</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-366" name="depsi.classification.ps_selection--source--__codelineno-0-366"></a>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-367" name="depsi.classification.ps_selection--source--__codelineno-0-367"></a>    <span class="c1"># Apply selection</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-368" name="depsi.classification.ps_selection--source--__codelineno-0-368"></a>    <span class="n">stm_masked</span> <span class="o">=</span> <span class="n">stm</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span><span class="n">space</span><span class="o">=</span><span class="n">index</span><span class="p">)</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-369" name="depsi.classification.ps_selection--source--__codelineno-0-369"></a>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-370" name="depsi.classification.ps_selection--source--__codelineno-0-370"></a>    <span class="c1"># Re-order the dimensions to community preferred ("space", "time") order</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-371" name="depsi.classification.ps_selection--source--__codelineno-0-371"></a>    <span class="n">stm_masked</span> <span class="o">=</span> <span class="n">stm_masked</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="s2">"space"</span><span class="p">,</span> <span class="s2">"time"</span><span class="p">)</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-372" name="depsi.classification.ps_selection--source--__codelineno-0-372"></a>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-373" name="depsi.classification.ps_selection--source--__codelineno-0-373"></a>    <span class="c1"># Rechunk is needed because after apply masking, the chunksize will be inconsistent</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-374" name="depsi.classification.ps_selection--source--__codelineno-0-374"></a>    <span class="n">stm_masked</span> <span class="o">=</span> <span class="n">stm_masked</span><span class="o">.</span><span class="n">chunk</span><span class="p">(</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-375" name="depsi.classification.ps_selection--source--__codelineno-0-375"></a>        <span class="p">{</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-376" name="depsi.classification.ps_selection--source--__codelineno-0-376"></a>            <span class="s2">"space"</span><span class="p">:</span> <span class="n">output_chunks</span><span class="p">,</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-377" name="depsi.classification.ps_selection--source--__codelineno-0-377"></a>            <span class="s2">"time"</span><span class="p">:</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-378" name="depsi.classification.ps_selection--source--__codelineno-0-378"></a>        <span class="p">}</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-379" name="depsi.classification.ps_selection--source--__codelineno-0-379"></a>    <span class="p">)</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-380" name="depsi.classification.ps_selection--source--__codelineno-0-380"></a>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-381" name="depsi.classification.ps_selection--source--__codelineno-0-381"></a>    <span class="c1"># Reset space coordinates</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-382" name="depsi.classification.ps_selection--source--__codelineno-0-382"></a>    <span class="n">stm_masked</span> <span class="o">=</span> <span class="n">stm_masked</span><span class="o">.</span><span class="n">assign_coords</span><span class="p">(</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-383" name="depsi.classification.ps_selection--source--__codelineno-0-383"></a>        <span class="p">{</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-384" name="depsi.classification.ps_selection--source--__codelineno-0-384"></a>            <span class="s2">"space"</span><span class="p">:</span> <span class="p">([</span><span class="s2">"space"</span><span class="p">],</span> <span class="nb">range</span><span class="p">(</span><span class="n">stm_masked</span><span class="o">.</span><span class="n">sizes</span><span class="p">[</span><span class="s2">"space"</span><span class="p">])),</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-385" name="depsi.classification.ps_selection--source--__codelineno-0-385"></a>        <span class="p">}</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-386" name="depsi.classification.ps_selection--source--__codelineno-0-386"></a>    <span class="p">)</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-387" name="depsi.classification.ps_selection--source--__codelineno-0-387"></a>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-388" name="depsi.classification.ps_selection--source--__codelineno-0-388"></a>    <span class="c1"># add full timeseries NAD and NMAD</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-389" name="depsi.classification.ps_selection--source--__codelineno-0-389"></a>    <span class="n">nad</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">map_blocks</span><span class="p">(</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-390" name="depsi.classification.ps_selection--source--__codelineno-0-390"></a>        <span class="n">_nad_block</span><span class="p">,</span> <span class="n">stm_masked</span><span class="p">[</span><span class="s2">"amplitude"</span><span class="p">],</span> <span class="n">template</span><span class="o">=</span><span class="n">stm_masked</span><span class="p">[</span><span class="s2">"amplitude"</span><span class="p">]</span><span class="o">.</span><span class="n">isel</span><span class="p">(</span><span class="n">time</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">drop_vars</span><span class="p">(</span><span class="s2">"time"</span><span class="p">)</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-391" name="depsi.classification.ps_selection--source--__codelineno-0-391"></a>    <span class="p">)</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-392" name="depsi.classification.ps_selection--source--__codelineno-0-392"></a>    <span class="n">nmad</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">map_blocks</span><span class="p">(</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-393" name="depsi.classification.ps_selection--source--__codelineno-0-393"></a>        <span class="n">_nmad_block</span><span class="p">,</span> <span class="n">stm_masked</span><span class="p">[</span><span class="s2">"amplitude"</span><span class="p">],</span> <span class="n">template</span><span class="o">=</span><span class="n">stm_masked</span><span class="p">[</span><span class="s2">"amplitude"</span><span class="p">]</span><span class="o">.</span><span class="n">isel</span><span class="p">(</span><span class="n">time</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">drop_vars</span><span class="p">(</span><span class="s2">"time"</span><span class="p">)</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-394" name="depsi.classification.ps_selection--source--__codelineno-0-394"></a>    <span class="p">)</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-395" name="depsi.classification.ps_selection--source--__codelineno-0-395"></a>    <span class="n">stm_masked</span> <span class="o">=</span> <span class="n">stm_masked</span><span class="o">.</span><span class="n">assign</span><span class="p">({</span><span class="s2">"full_ts_nmad"</span><span class="p">:</span> <span class="p">([</span><span class="s2">"space"</span><span class="p">],</span> <span class="n">nmad</span><span class="o">.</span><span class="n">data</span><span class="p">)})</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-396" name="depsi.classification.ps_selection--source--__codelineno-0-396"></a>    <span class="n">stm_masked</span> <span class="o">=</span> <span class="n">stm_masked</span><span class="o">.</span><span class="n">assign</span><span class="p">({</span><span class="s2">"full_ts_nad"</span><span class="p">:</span> <span class="p">([</span><span class="s2">"space"</span><span class="p">],</span> <span class="n">nad</span><span class="o">.</span><span class="n">data</span><span class="p">)})</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-397" name="depsi.classification.ps_selection--source--__codelineno-0-397"></a>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-398" name="depsi.classification.ps_selection--source--__codelineno-0-398"></a>    <span class="c1"># Add selection date attributes</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-399" name="depsi.classification.ps_selection--source--__codelineno-0-399"></a>    <span class="n">start_date</span> <span class="o">=</span> <span class="n">npdatetime64_to_datetime</span><span class="p">(</span><span class="n">selection_slcs</span><span class="p">[</span><span class="s2">"time"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-400" name="depsi.classification.ps_selection--source--__codelineno-0-400"></a>    <span class="n">end_date</span> <span class="o">=</span> <span class="n">npdatetime64_to_datetime</span><span class="p">(</span><span class="n">selection_slcs</span><span class="p">[</span><span class="s2">"time"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-401" name="depsi.classification.ps_selection--source--__codelineno-0-401"></a>    <span class="n">stm_masked</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"ps_selection_start_date"</span><span class="p">]</span> <span class="o">=</span> <span class="n">start_date</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y%m</span><span class="si">%d</span><span class="s2">"</span><span class="p">)</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-402" name="depsi.classification.ps_selection--source--__codelineno-0-402"></a>    <span class="n">stm_masked</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"ps_selection_end_date"</span><span class="p">]</span> <span class="o">=</span> <span class="n">end_date</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y%m</span><span class="si">%d</span><span class="s2">"</span><span class="p">)</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-403" name="depsi.classification.ps_selection--source--__codelineno-0-403"></a>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-404" name="depsi.classification.ps_selection--source--__codelineno-0-404"></a>    <span class="c1"># Add the classification flag</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-405" name="depsi.classification.ps_selection--source--__codelineno-0-405"></a>    <span class="n">stm_masked</span> <span class="o">=</span> <span class="n">stm_masked</span><span class="o">.</span><span class="n">assign</span><span class="p">({</span><span class="s2">"pnt_class"</span><span class="p">:</span> <span class="p">([</span><span class="s2">"space"</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">stm_masked</span><span class="o">.</span><span class="n">space</span><span class="o">.</span><span class="n">values</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int8</span><span class="p">))})</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-406" name="depsi.classification.ps_selection--source--__codelineno-0-406"></a>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-407" name="depsi.classification.ps_selection--source--__codelineno-0-407"></a>    <span class="c1"># Compute NAD or NMAD if mem_persist is True</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-408" name="depsi.classification.ps_selection--source--__codelineno-0-408"></a>    <span class="c1"># This only evaluate a very short task graph, since NAD or NMAD is already in memory</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-409" name="depsi.classification.ps_selection--source--__codelineno-0-409"></a>    <span class="k">if</span> <span class="n">mem_persist</span><span class="p">:</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-410" name="depsi.classification.ps_selection--source--__codelineno-0-410"></a>        <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"time_selection_</span><span class="si">{</span><span class="n">method</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"full_ts_nad"</span><span class="p">,</span> <span class="s2">"full_ts_nmad"</span><span class="p">]:</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-411" name="depsi.classification.ps_selection--source--__codelineno-0-411"></a>            <span class="n">stm_masked</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">stm_masked</span><span class="p">[</span><span class="n">key</span><span class="p">]</span><span class="o">.</span><span class="n">compute</span><span class="p">()</span>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-412" name="depsi.classification.ps_selection--source--__codelineno-0-412"></a>
+<a id="depsi.classification.ps_selection--source--__codelineno-0-413" name="depsi.classification.ps_selection--source--__codelineno-0-413"></a>    <span class="k">return</span> <span class="n">stm_masked</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="depsi.classification.network_stm_selection" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">depsi</span><span class="o">.</span><span class="n">classification</span><span class="o">.</span><span class="n">network_stm_selection</span><span class="p">(</span><span class="n">stm</span><span class="p">,</span> <span class="n">min_dist</span><span class="p">,</span> <span class="n">include_index</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">sortby_var</span><span class="o">=</span><span class="s1">'time_selection_nmad'</span><span class="p">,</span> <span class="n">crs</span><span class="o">=</span><span class="s1">'radar'</span><span class="p">,</span> <span class="n">x_var</span><span class="o">=</span><span class="s1">'azimuth'</span><span class="p">,</span> <span class="n">y_var</span><span class="o">=</span><span class="s1">'range'</span><span class="p">,</span> <span class="n">azimuth_spacing</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">range_spacing</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents first">
+
+        <p>Select a Space-Time Matrix (STM) from a candidate STM for network processing.</p>
+<p>The selection is based on two criteria:
+1. A minimum distance between selected points.
+2. A sorting metric to select better points.</p>
+<p>The candidate STM will be sorted by the sorting metric.
+The selection will be performed iteratively, starting from the best point.
+In each iteration, the best point will be selected, and points within the minimum distance will be removed.
+The process will continue until no points are left in the candidate STM.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>stm</code>
+            </td>
+            <td>
+                  <code><span title="xarray.Dataset">Dataset</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>candidate Space-Time Matrix (STM).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>min_dist</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span> | <span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Minimum distance between selected points. The unit is determined by <code>crs</code>.
+When <code>crs</code> is "radar", the unit is the same as <code>azimuth_spacing</code> and <code>range_spacing</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>include_index</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span>[<span title="int">int</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Index of points in the candidate STM that must be included in the selection, by default None</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>sortby_var</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Sorting metric for selecting points, by default "time_selection_nmad"</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;time_selection_nmad&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>crs</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span> | <span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>EPSG code of Coordinate Reference System of <code>x_var</code> and <code>y_var</code>, by default "radar".
+If crs is "radar", the distance will be calculated based on radar coordinates, and
+azimuth_spacing and range_spacing must be provided.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;radar&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>x_var</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Data variable name for x coordinate, by default "azimuth"</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;azimuth&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>y_var</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Data variable name for y coordinate, by default "range"</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;range&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>azimuth_spacing</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Azimuth pixel spacing, by default None. Required if crs is "radar".</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>range_spacing</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Range pixel spacing, by default None. Required if crs is "radar".</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="xarray.Dataset">Dataset</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Selected network Space-Time Matrix (STM).</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Raised when <code>azimuth_spacing</code> or <code>range_spacing</code> is not provided for radar coordinates.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="NotImplementedError">NotImplementedError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Raised when an unsupported Coordinate Reference System is provided.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>depsi/classification.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-416">416</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-417">417</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-418">418</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-419">419</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-420">420</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-421">421</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-422">422</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-423">423</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-424">424</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-425">425</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-426">426</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-427">427</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-428">428</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-429">429</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-430">430</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-431">431</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-432">432</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-433">433</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-434">434</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-435">435</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-436">436</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-437">437</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-438">438</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-439">439</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-440">440</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-441">441</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-442">442</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-443">443</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-444">444</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-445">445</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-446">446</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-447">447</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-448">448</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-449">449</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-450">450</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-451">451</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-452">452</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-453">453</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-454">454</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-455">455</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-456">456</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-457">457</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-458">458</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-459">459</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-460">460</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-461">461</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-462">462</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-463">463</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-464">464</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-465">465</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-466">466</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-467">467</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-468">468</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-469">469</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-470">470</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-471">471</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-472">472</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-473">473</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-474">474</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-475">475</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-476">476</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-477">477</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-478">478</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-479">479</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-480">480</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-481">481</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-482">482</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-483">483</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-484">484</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-485">485</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-486">486</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-487">487</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-488">488</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-489">489</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-490">490</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-491">491</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-492">492</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-493">493</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-494">494</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-495">495</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-496">496</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-497">497</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-498">498</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-499">499</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-500">500</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-501">501</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-502">502</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-503">503</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-504">504</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-505">505</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-506">506</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-507">507</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-508">508</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-509">509</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-510">510</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-511">511</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-512">512</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-513">513</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-514">514</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-515">515</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-516">516</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-517">517</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-518">518</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-519">519</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-520">520</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-521">521</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-522">522</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-523">523</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-524">524</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-525">525</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-526">526</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-527">527</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-528">528</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-529">529</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-530">530</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-531">531</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-532">532</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-533">533</a></span>
+<span class="normal"><a href="#depsi.classification.network_stm_selection--source--__codelineno-0-534">534</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="depsi.classification.network_stm_selection--source--__codelineno-0-416" name="depsi.classification.network_stm_selection--source--__codelineno-0-416"></a><span class="k">def</span><span class="w"> </span><span class="nf">network_stm_selection</span><span class="p">(</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-417" name="depsi.classification.network_stm_selection--source--__codelineno-0-417"></a>    <span class="n">stm</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">,</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-418" name="depsi.classification.network_stm_selection--source--__codelineno-0-418"></a>    <span class="n">min_dist</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">,</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-419" name="depsi.classification.network_stm_selection--source--__codelineno-0-419"></a>    <span class="n">include_index</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-420" name="depsi.classification.network_stm_selection--source--__codelineno-0-420"></a>    <span class="n">sortby_var</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"time_selection_nmad"</span><span class="p">,</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-421" name="depsi.classification.network_stm_selection--source--__codelineno-0-421"></a>    <span class="n">crs</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"radar"</span><span class="p">,</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-422" name="depsi.classification.network_stm_selection--source--__codelineno-0-422"></a>    <span class="n">x_var</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"azimuth"</span><span class="p">,</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-423" name="depsi.classification.network_stm_selection--source--__codelineno-0-423"></a>    <span class="n">y_var</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"range"</span><span class="p">,</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-424" name="depsi.classification.network_stm_selection--source--__codelineno-0-424"></a>    <span class="n">azimuth_spacing</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-425" name="depsi.classification.network_stm_selection--source--__codelineno-0-425"></a>    <span class="n">range_spacing</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-426" name="depsi.classification.network_stm_selection--source--__codelineno-0-426"></a><span class="p">):</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-427" name="depsi.classification.network_stm_selection--source--__codelineno-0-427"></a><span class="w">    </span><span class="sd">"""Select a Space-Time Matrix (STM) from a candidate STM for network processing.</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-428" name="depsi.classification.network_stm_selection--source--__codelineno-0-428"></a>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-429" name="depsi.classification.network_stm_selection--source--__codelineno-0-429"></a><span class="sd">    The selection is based on two criteria:</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-430" name="depsi.classification.network_stm_selection--source--__codelineno-0-430"></a><span class="sd">    1. A minimum distance between selected points.</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-431" name="depsi.classification.network_stm_selection--source--__codelineno-0-431"></a><span class="sd">    2. A sorting metric to select better points.</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-432" name="depsi.classification.network_stm_selection--source--__codelineno-0-432"></a>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-433" name="depsi.classification.network_stm_selection--source--__codelineno-0-433"></a><span class="sd">    The candidate STM will be sorted by the sorting metric.</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-434" name="depsi.classification.network_stm_selection--source--__codelineno-0-434"></a><span class="sd">    The selection will be performed iteratively, starting from the best point.</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-435" name="depsi.classification.network_stm_selection--source--__codelineno-0-435"></a><span class="sd">    In each iteration, the best point will be selected, and points within the minimum distance will be removed.</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-436" name="depsi.classification.network_stm_selection--source--__codelineno-0-436"></a><span class="sd">    The process will continue until no points are left in the candidate STM.</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-437" name="depsi.classification.network_stm_selection--source--__codelineno-0-437"></a>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-438" name="depsi.classification.network_stm_selection--source--__codelineno-0-438"></a><span class="sd">    Parameters</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-439" name="depsi.classification.network_stm_selection--source--__codelineno-0-439"></a><span class="sd">    ----------</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-440" name="depsi.classification.network_stm_selection--source--__codelineno-0-440"></a><span class="sd">    stm : xr.Dataset</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-441" name="depsi.classification.network_stm_selection--source--__codelineno-0-441"></a><span class="sd">        candidate Space-Time Matrix (STM).</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-442" name="depsi.classification.network_stm_selection--source--__codelineno-0-442"></a><span class="sd">    min_dist : int | float</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-443" name="depsi.classification.network_stm_selection--source--__codelineno-0-443"></a><span class="sd">        Minimum distance between selected points. The unit is determined by `crs`.</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-444" name="depsi.classification.network_stm_selection--source--__codelineno-0-444"></a><span class="sd">        When `crs` is "radar", the unit is the same as `azimuth_spacing` and `range_spacing`.</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-445" name="depsi.classification.network_stm_selection--source--__codelineno-0-445"></a><span class="sd">    include_index : list[int], optional</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-446" name="depsi.classification.network_stm_selection--source--__codelineno-0-446"></a><span class="sd">        Index of points in the candidate STM that must be included in the selection, by default None</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-447" name="depsi.classification.network_stm_selection--source--__codelineno-0-447"></a><span class="sd">    sortby_var : str, optional</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-448" name="depsi.classification.network_stm_selection--source--__codelineno-0-448"></a><span class="sd">        Sorting metric for selecting points, by default "time_selection_nmad"</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-449" name="depsi.classification.network_stm_selection--source--__codelineno-0-449"></a><span class="sd">    crs : int | str, optional</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-450" name="depsi.classification.network_stm_selection--source--__codelineno-0-450"></a><span class="sd">        EPSG code of Coordinate Reference System of `x_var` and `y_var`, by default "radar".</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-451" name="depsi.classification.network_stm_selection--source--__codelineno-0-451"></a><span class="sd">        If crs is "radar", the distance will be calculated based on radar coordinates, and</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-452" name="depsi.classification.network_stm_selection--source--__codelineno-0-452"></a><span class="sd">        azimuth_spacing and range_spacing must be provided.</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-453" name="depsi.classification.network_stm_selection--source--__codelineno-0-453"></a><span class="sd">    x_var : str, optional</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-454" name="depsi.classification.network_stm_selection--source--__codelineno-0-454"></a><span class="sd">        Data variable name for x coordinate, by default "azimuth"</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-455" name="depsi.classification.network_stm_selection--source--__codelineno-0-455"></a><span class="sd">    y_var : str, optional</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-456" name="depsi.classification.network_stm_selection--source--__codelineno-0-456"></a><span class="sd">        Data variable name for y coordinate, by default "range"</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-457" name="depsi.classification.network_stm_selection--source--__codelineno-0-457"></a><span class="sd">    azimuth_spacing : float, optional</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-458" name="depsi.classification.network_stm_selection--source--__codelineno-0-458"></a><span class="sd">        Azimuth pixel spacing, by default None. Required if crs is "radar".</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-459" name="depsi.classification.network_stm_selection--source--__codelineno-0-459"></a><span class="sd">    range_spacing : float, optional</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-460" name="depsi.classification.network_stm_selection--source--__codelineno-0-460"></a><span class="sd">        Range pixel spacing, by default None. Required if crs is "radar".</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-461" name="depsi.classification.network_stm_selection--source--__codelineno-0-461"></a>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-462" name="depsi.classification.network_stm_selection--source--__codelineno-0-462"></a><span class="sd">    Returns</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-463" name="depsi.classification.network_stm_selection--source--__codelineno-0-463"></a><span class="sd">    -------</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-464" name="depsi.classification.network_stm_selection--source--__codelineno-0-464"></a><span class="sd">    xr.Dataset</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-465" name="depsi.classification.network_stm_selection--source--__codelineno-0-465"></a><span class="sd">        Selected network Space-Time Matrix (STM).</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-466" name="depsi.classification.network_stm_selection--source--__codelineno-0-466"></a>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-467" name="depsi.classification.network_stm_selection--source--__codelineno-0-467"></a><span class="sd">    Raises</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-468" name="depsi.classification.network_stm_selection--source--__codelineno-0-468"></a><span class="sd">    ------</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-469" name="depsi.classification.network_stm_selection--source--__codelineno-0-469"></a><span class="sd">    ValueError</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-470" name="depsi.classification.network_stm_selection--source--__codelineno-0-470"></a><span class="sd">        Raised when `azimuth_spacing` or `range_spacing` is not provided for radar coordinates.</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-471" name="depsi.classification.network_stm_selection--source--__codelineno-0-471"></a><span class="sd">    NotImplementedError</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-472" name="depsi.classification.network_stm_selection--source--__codelineno-0-472"></a><span class="sd">        Raised when an unsupported Coordinate Reference System is provided.</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-473" name="depsi.classification.network_stm_selection--source--__codelineno-0-473"></a><span class="sd">    """</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-474" name="depsi.classification.network_stm_selection--source--__codelineno-0-474"></a>    <span class="k">match</span> <span class="n">crs</span><span class="p">:</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-475" name="depsi.classification.network_stm_selection--source--__codelineno-0-475"></a>        <span class="k">case</span> <span class="s2">"radar"</span><span class="p">:</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-476" name="depsi.classification.network_stm_selection--source--__codelineno-0-476"></a>            <span class="k">if</span> <span class="p">(</span><span class="n">azimuth_spacing</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="n">range_spacing</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">):</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-477" name="depsi.classification.network_stm_selection--source--__codelineno-0-477"></a>                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Azimuth and range spacing must be provided for radar coordinates."</span><span class="p">)</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-478" name="depsi.classification.network_stm_selection--source--__codelineno-0-478"></a>        <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-479" name="depsi.classification.network_stm_selection--source--__codelineno-0-479"></a>            <span class="k">raise</span> <span class="ne">NotImplementedError</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-480" name="depsi.classification.network_stm_selection--source--__codelineno-0-480"></a>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-481" name="depsi.classification.network_stm_selection--source--__codelineno-0-481"></a>    <span class="c1"># Get coordinates and sorting metric, load them into memory</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-482" name="depsi.classification.network_stm_selection--source--__codelineno-0-482"></a>    <span class="n">stm_select</span> <span class="o">=</span> <span class="kc">None</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-483" name="depsi.classification.network_stm_selection--source--__codelineno-0-483"></a>    <span class="n">stm_remain</span> <span class="o">=</span> <span class="n">stm</span><span class="p">[[</span><span class="n">x_var</span><span class="p">,</span> <span class="n">y_var</span><span class="p">,</span> <span class="n">sortby_var</span><span class="p">]]</span><span class="o">.</span><span class="n">compute</span><span class="p">()</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-484" name="depsi.classification.network_stm_selection--source--__codelineno-0-484"></a>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-485" name="depsi.classification.network_stm_selection--source--__codelineno-0-485"></a>    <span class="c1"># Select the include_index if provided</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-486" name="depsi.classification.network_stm_selection--source--__codelineno-0-486"></a>    <span class="k">if</span> <span class="n">include_index</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-487" name="depsi.classification.network_stm_selection--source--__codelineno-0-487"></a>        <span class="n">stm_select</span> <span class="o">=</span> <span class="n">stm_remain</span><span class="o">.</span><span class="n">isel</span><span class="p">(</span><span class="n">space</span><span class="o">=</span><span class="n">include_index</span><span class="p">)</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-488" name="depsi.classification.network_stm_selection--source--__codelineno-0-488"></a>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-489" name="depsi.classification.network_stm_selection--source--__codelineno-0-489"></a>        <span class="c1"># Remove points within min_dist of the included points</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-490" name="depsi.classification.network_stm_selection--source--__codelineno-0-490"></a>        <span class="n">coords_include</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">(</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-491" name="depsi.classification.network_stm_selection--source--__codelineno-0-491"></a>            <span class="p">[</span><span class="n">stm_select</span><span class="p">[</span><span class="s2">"azimuth"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span> <span class="o">*</span> <span class="n">azimuth_spacing</span><span class="p">,</span> <span class="n">stm_select</span><span class="p">[</span><span class="s2">"range"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span> <span class="o">*</span> <span class="n">range_spacing</span><span class="p">]</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-492" name="depsi.classification.network_stm_selection--source--__codelineno-0-492"></a>        <span class="p">)</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-493" name="depsi.classification.network_stm_selection--source--__codelineno-0-493"></a>        <span class="n">coords_remain</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">(</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-494" name="depsi.classification.network_stm_selection--source--__codelineno-0-494"></a>            <span class="p">[</span><span class="n">stm_remain</span><span class="p">[</span><span class="s2">"azimuth"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span> <span class="o">*</span> <span class="n">azimuth_spacing</span><span class="p">,</span> <span class="n">stm_remain</span><span class="p">[</span><span class="s2">"range"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span> <span class="o">*</span> <span class="n">range_spacing</span><span class="p">]</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-495" name="depsi.classification.network_stm_selection--source--__codelineno-0-495"></a>        <span class="p">)</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-496" name="depsi.classification.network_stm_selection--source--__codelineno-0-496"></a>        <span class="n">idx_drop</span> <span class="o">=</span> <span class="n">_idx_within_distance</span><span class="p">(</span><span class="n">coords_include</span><span class="p">,</span> <span class="n">coords_remain</span><span class="p">,</span> <span class="n">min_dist</span><span class="p">)</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-497" name="depsi.classification.network_stm_selection--source--__codelineno-0-497"></a>        <span class="k">if</span> <span class="n">idx_drop</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-498" name="depsi.classification.network_stm_selection--source--__codelineno-0-498"></a>            <span class="n">stm_remain</span> <span class="o">=</span> <span class="n">stm_remain</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="o">~</span><span class="p">(</span><span class="n">stm_remain</span><span class="p">[</span><span class="s2">"space"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">idx_drop</span><span class="p">)),</span> <span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-499" name="depsi.classification.network_stm_selection--source--__codelineno-0-499"></a>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-500" name="depsi.classification.network_stm_selection--source--__codelineno-0-500"></a>    <span class="c1"># Reorder the remaining points by the sorting metric</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-501" name="depsi.classification.network_stm_selection--source--__codelineno-0-501"></a>    <span class="n">stm_remain</span> <span class="o">=</span> <span class="n">stm_remain</span><span class="o">.</span><span class="n">sortby</span><span class="p">(</span><span class="n">sortby_var</span><span class="p">)</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-502" name="depsi.classification.network_stm_selection--source--__codelineno-0-502"></a>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-503" name="depsi.classification.network_stm_selection--source--__codelineno-0-503"></a>    <span class="c1"># Build a list of the index of selected points</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-504" name="depsi.classification.network_stm_selection--source--__codelineno-0-504"></a>    <span class="k">if</span> <span class="n">stm_select</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-505" name="depsi.classification.network_stm_selection--source--__codelineno-0-505"></a>        <span class="n">space_idx_sel</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-506" name="depsi.classification.network_stm_selection--source--__codelineno-0-506"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-507" name="depsi.classification.network_stm_selection--source--__codelineno-0-507"></a>        <span class="n">space_idx_sel</span> <span class="o">=</span> <span class="n">stm_select</span><span class="p">[</span><span class="s2">"space"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-508" name="depsi.classification.network_stm_selection--source--__codelineno-0-508"></a>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-509" name="depsi.classification.network_stm_selection--source--__codelineno-0-509"></a>    <span class="k">while</span> <span class="n">stm_remain</span><span class="o">.</span><span class="n">sizes</span><span class="p">[</span><span class="s2">"space"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-510" name="depsi.classification.network_stm_selection--source--__codelineno-0-510"></a>        <span class="c1"># Select one point with best sorting metric</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-511" name="depsi.classification.network_stm_selection--source--__codelineno-0-511"></a>        <span class="n">stm_now</span> <span class="o">=</span> <span class="n">stm_remain</span><span class="o">.</span><span class="n">isel</span><span class="p">(</span><span class="n">space</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-512" name="depsi.classification.network_stm_selection--source--__codelineno-0-512"></a>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-513" name="depsi.classification.network_stm_selection--source--__codelineno-0-513"></a>        <span class="c1"># Append the selected point index</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-514" name="depsi.classification.network_stm_selection--source--__codelineno-0-514"></a>        <span class="n">space_idx_sel</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">stm_now</span><span class="p">[</span><span class="s2">"space"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-515" name="depsi.classification.network_stm_selection--source--__codelineno-0-515"></a>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-516" name="depsi.classification.network_stm_selection--source--__codelineno-0-516"></a>        <span class="c1"># Remove the selected point from the remaining points</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-517" name="depsi.classification.network_stm_selection--source--__codelineno-0-517"></a>        <span class="n">stm_remain</span> <span class="o">=</span> <span class="n">stm_remain</span><span class="o">.</span><span class="n">isel</span><span class="p">(</span><span class="n">space</span><span class="o">=</span><span class="nb">slice</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-518" name="depsi.classification.network_stm_selection--source--__codelineno-0-518"></a>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-519" name="depsi.classification.network_stm_selection--source--__codelineno-0-519"></a>        <span class="c1"># Remove points in stm_remain within min_dist of stm_now</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-520" name="depsi.classification.network_stm_selection--source--__codelineno-0-520"></a>        <span class="n">coords_remain</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">(</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-521" name="depsi.classification.network_stm_selection--source--__codelineno-0-521"></a>            <span class="p">[</span><span class="n">stm_remain</span><span class="p">[</span><span class="s2">"azimuth"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span> <span class="o">*</span> <span class="n">azimuth_spacing</span><span class="p">,</span> <span class="n">stm_remain</span><span class="p">[</span><span class="s2">"range"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span> <span class="o">*</span> <span class="n">range_spacing</span><span class="p">]</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-522" name="depsi.classification.network_stm_selection--source--__codelineno-0-522"></a>        <span class="p">)</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-523" name="depsi.classification.network_stm_selection--source--__codelineno-0-523"></a>        <span class="n">coords_stmnow</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">(</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-524" name="depsi.classification.network_stm_selection--source--__codelineno-0-524"></a>            <span class="p">[</span><span class="n">stm_now</span><span class="p">[</span><span class="s2">"azimuth"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span> <span class="o">*</span> <span class="n">azimuth_spacing</span><span class="p">,</span> <span class="n">stm_now</span><span class="p">[</span><span class="s2">"range"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span> <span class="o">*</span> <span class="n">range_spacing</span><span class="p">]</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-525" name="depsi.classification.network_stm_selection--source--__codelineno-0-525"></a>        <span class="p">)</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-526" name="depsi.classification.network_stm_selection--source--__codelineno-0-526"></a>        <span class="n">idx_drop</span> <span class="o">=</span> <span class="n">_idx_within_distance</span><span class="p">(</span><span class="n">coords_stmnow</span><span class="p">,</span> <span class="n">coords_remain</span><span class="p">,</span> <span class="n">min_dist</span><span class="p">)</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-527" name="depsi.classification.network_stm_selection--source--__codelineno-0-527"></a>        <span class="k">if</span> <span class="n">idx_drop</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-528" name="depsi.classification.network_stm_selection--source--__codelineno-0-528"></a>            <span class="n">stm_drop</span> <span class="o">=</span> <span class="n">stm_remain</span><span class="o">.</span><span class="n">isel</span><span class="p">(</span><span class="n">space</span><span class="o">=</span><span class="n">idx_drop</span><span class="p">)</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-529" name="depsi.classification.network_stm_selection--source--__codelineno-0-529"></a>            <span class="n">stm_remain</span> <span class="o">=</span> <span class="n">stm_remain</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="o">~</span><span class="p">(</span><span class="n">stm_remain</span><span class="p">[</span><span class="s2">"space"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">stm_drop</span><span class="p">[</span><span class="s2">"space"</span><span class="p">])),</span> <span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-530" name="depsi.classification.network_stm_selection--source--__codelineno-0-530"></a>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-531" name="depsi.classification.network_stm_selection--source--__codelineno-0-531"></a>    <span class="c1"># Get the selected points by space index from the original stm</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-532" name="depsi.classification.network_stm_selection--source--__codelineno-0-532"></a>    <span class="n">stm_out</span> <span class="o">=</span> <span class="n">stm</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span><span class="n">space</span><span class="o">=</span><span class="n">space_idx_sel</span><span class="p">)</span>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-533" name="depsi.classification.network_stm_selection--source--__codelineno-0-533"></a>
+<a id="depsi.classification.network_stm_selection--source--__codelineno-0-534" name="depsi.classification.network_stm_selection--source--__codelineno-0-534"></a>    <span class="k">return</span> <span class="n">stm_out</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.tabs.sticky", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  <script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">
+/* Shared by full pages and Material's instant navigation. */
+(() => {
+  const config = JSON.parse(document.currentScript.dataset.mkdocsJupyterMathjax);
+  if (window.mkdocsJupyterMathJax) return;
+
+  let loading;
+  let queue = Promise.resolve();
+  let previous = [];
+
+  const ready = async () => {
+    if (!loading) {
+      loading = (async () => {
+        let math = window.MathJax;
+        if (!math?.typesetPromise) {
+          const url = new URL(config.url, document.baseURI).href;
+          const existing = Array.from(document.scripts).find(script =>
+            script.src && (script.src === url || script.id === 'MathJax-script' ||
+              (/mathjax/i.test(script.src) &&
+               /\/(?:MathJax|latest|(?:tex|mml)(?:-mml)?-(?:chtml|svg))\.js(?:[?#]|$)/i.test(script.src))));
+          if (existing) {
+            if (!math?.startup?.promise) {
+              await new Promise((resolve, reject) => {
+                existing.addEventListener('load', resolve, { once: true });
+                existing.addEventListener('error', reject, { once: true });
+              });
+            }
+          } else {
+            // Keep site macros, delimiters and startup hooks when supplied.
+            const options = math || {};
+            window.MathJax = {
+              ...options,
+              loader: {
+                ...options.loader,
+                load: Array.from(new Set(['ui/safe', ...(options.loader?.load || [])]))
+              },
+              startup: { typeset: false, ...options.startup },
+              tex: {
+                tags: 'ams',
+                useLabelIds: true,
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true,
+                ...options.tex
+              }
+            };
+            await new Promise((resolve, reject) => {
+              const script = document.createElement('script');
+              script.src = config.url;
+              script.id = 'MathJax-script';
+              script.async = true;
+              script.onload = resolve;
+              script.onerror = reject;
+              document.head.appendChild(script);
+            });
+          }
+        }
+        math = window.MathJax;
+        await math.startup.promise;
+        return math;
+      })();
+    }
+    const math = await loading;
+    // A site owner can extend the v3 queue again on each navigation.
+    await math.startup.promise;
+    return math;
+  };
+
+  const unrendered = node => {
+    if (node.matches('mjx-container')) return [];
+    if (!node.querySelector('mjx-container')) return [node];
+    // In v3, scanning generated assistive MathML again produces nested output.
+    return Array.from(node.children).flatMap(unrendered);
+  };
+
+  const refresh = () => {
+    // A separate chain also serializes v3, without changing v4's startup promise.
+    queue = queue.then(async () => {
+      const notebooks = Array.from(document.querySelectorAll('.jupyter-wrapper'));
+      if (!notebooks.length && !previous.length) return;
+      if (notebooks.length === previous.length &&
+          notebooks.every((node, index) => node === previous[index])) return;
+      const math = await ready();
+      if (previous.length) {
+        math.typesetClear(previous);
+        math.texReset();
+      }
+      previous = notebooks.filter(node => node.isConnected);
+      const pending = previous.flatMap(unrendered);
+      if (pending.length) await math.typesetPromise(pending);
+    }).catch(error => console.error('mkdocs-jupyter: MathJax rendering failed', error));
+    return queue;
+  };
+
+  window.mkdocsJupyterMathJax = { refresh };
+  const start = () => {
+    if (typeof document$ !== 'undefined') document$.subscribe(refresh);
+    else refresh();
+  };
+  // Theme bundles and user-provided MathJax scripts can follow notebook content.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else start();
+})();
+
+</script>
+</body>
+</html>
