@@ -7,7 +7,7 @@ on:
     types:
       - published
 permissions:
-  pages: write
+  contents: write
 
 jobs:
   build:
