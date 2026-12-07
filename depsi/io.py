@@ -1000,8 +1000,7 @@ def export_to_skygeo_portal(
     ref_point_idx = int(stm.attrs["idx_refpnt"])
 
     ref_pts = (
-        f"{float(stm.lat.isel(space=ref_point_idx).values):.8f}, "
-        f"{float(stm.lon.isel(space=ref_point_idx).values):.8f}"
+        f"{float(stm.lat.isel(space=ref_point_idx).values):.8f}, {float(stm.lon.isel(space=ref_point_idx).values):.8f}"
     )
 
     # then generate the JSON file
