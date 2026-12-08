@@ -16,8 +16,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: ['ubuntu-latest', 'macos-latest', 'windows-latest']
+        # Push to main (i.e. after a merge): full matrix, 3 OS x 4 Python versions.
+        # Pull requests to main: Ubuntu with all Python versions, macOS/Windows with 3.14 only.
+        os: ${{ fromJSON((github.event_name == 'push' && github.ref == 'refs/heads/main') && '["ubuntu-latest","macos-latest","windows-latest"]' || '["ubuntu-latest"]') }}
         python-version: ["3.11", "3.12", "3.13", "3.14"]
+        include: ${{ fromJSON((github.event_name == 'push' && github.ref == 'refs/heads/main') && '[]' || '[{"os":"macos-latest","python-version":"3.14"},{"os":"windows-latest","python-version":"3.14"}]') }}
 
     steps:
     - uses: actions/checkout@v7
