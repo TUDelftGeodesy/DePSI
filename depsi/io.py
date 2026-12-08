@@ -997,12 +997,11 @@ def export_to_skygeo_portal(
         f.write(",".join([str(columns[col][pt]) for col in range(len(columns))]) + "\n")
     f.close()
 
-    ref_point_idx = [stm.idx_refpnt]
-    ref_pt_coords = [
-        f"{round(float(stm.lat.sel(space=point).values), 8)}, {round(float(stm.lon.sel(space=point).values), 8)}"
-        for point in ref_point_idx
-    ]
-    ref_pts = " ; ".join(ref_pt_coords)
+    ref_point_idx = int(stm.attrs["idx_refpnt"])
+
+    ref_pts = (
+        f"{float(stm.lat.isel(space=ref_point_idx).values):.8f}, {float(stm.lon.isel(space=ref_point_idx).values):.8f}"
+    )
 
     # then generate the JSON file
     json_dict = {
