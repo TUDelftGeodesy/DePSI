@@ -19,7 +19,7 @@ import datetime
 import logging
 from typing import Literal
 
-import numpy
+import numpy as np
 import pyproj
 from numpy.polynomial.chebyshev import chebval
 
@@ -43,12 +43,12 @@ VALIDATION_NONORBIT_KEYS = {
 }
 
 
-def seconds_of_day(t: numpy.datetime64) -> float:
+def seconds_of_day(t: np.datetime64) -> float:
     """Calculate the number of seconds elapsed since the start of the day for a given epoch.
 
     Parameters
     ----------
-    t: numpy.datetime64
+    t: np.datetime64
         Epoch to be converted
 
     Returns
@@ -62,28 +62,28 @@ def seconds_of_day(t: numpy.datetime64) -> float:
     return total_seconds
 
 
-def latlonh_to_xyz(latlonh: numpy.ndarray) -> numpy.ndarray:
+def latlonh_to_xyz(latlonh: np.ndarray) -> np.ndarray:
     """Transform WGS84 coordinates to ECEF coordinates.
 
     Transformation of ellipsoidal to Cartesian geocentric (ECEF) coordinates using WGS84 ellipsoid.
 
     Parameters
     ----------
-    latlonh: numpy.ndarray
+    latlonh: np.ndarray
         latitude, longitude, ellipsoidal height coordinates as a numpy array in [degrees/m] of shape (N, 3).
 
     Returns
     -------
-    xyz: numpy.ndarray
+    xyz: np.ndarray
         Cartesian geocentric coordinates in [m].
     """
     transformer = pyproj.Transformer.from_crs("EPSG:4979", "EPSG:4978", always_xy=True)
     x, y, z = transformer.transform(latlonh[:, 1], latlonh[:, 0], latlonh[:, 2])
 
-    return numpy.array([x, y, z]).squeeze()
+    return np.column_stack((x, y, z))
 
 
-def xyz_to_latlonh(xyz: numpy.ndarray) -> numpy.ndarray:
+def xyz_to_latlonh(xyz: np.ndarray) -> np.ndarray:
     """Transform ECEF Coordinates to WGS84 coordinates.
 
     Transformation of geocentric Cartesian (ECEF) coordinates to WGS84 ellipsoidal coordinates
@@ -91,21 +91,21 @@ def xyz_to_latlonh(xyz: numpy.ndarray) -> numpy.ndarray:
 
     Parameters
     ----------
-    xyz: numpy.ndarray
+    xyz: np.ndarray
         x, y, z Cartesian geocentric coordinates in metres of shape (N, 3).
 
     Returns
     -------
-    latlonh: numpy.ndarray
+    latlonh: np.ndarray
         Latitude, longitude, ellipsoidal height coordinates as degrees and metres.
     """
     transformer = pyproj.Transformer.from_crs("EPSG:4978", "EPSG:4979", always_xy=True)
     lon, lat, h = transformer.transform(xyz[:, 0], xyz[:, 1], xyz[:, 2])
 
-    return numpy.array([lat, lon, h]).squeeze()
+    return np.column_stack((lat, lon, h))
 
 
-def orbit_fit(orbit_time: numpy.ndarray, xyz_pos: numpy.ndarray, xyz_vel: numpy.ndarray | None) -> OrbitFit:
+def orbit_fit(orbit_time: np.ndarray, xyz_pos: np.ndarray, xyz_vel: np.ndarray | None) -> OrbitFit:
     """Fit orbit based on state vector using Chebyshev polynomials.
 
     Satellite state vector interpolation using Chebyshev polynomials of
@@ -114,11 +114,11 @@ def orbit_fit(orbit_time: numpy.ndarray, xyz_pos: numpy.ndarray, xyz_vel: numpy.
 
     Parameters
     ----------
-    orbit_time: numpy.ndarray
+    orbit_time: np.ndarray
         Time vector of satellite state data extracted from image metadata
-    xyz_pos: numpy.ndarray
+    xyz_pos: np.ndarray
         Position vector of satellite state data
-    xyz_vel: numpy.ndarray | None
+    xyz_vel: np.ndarray | None
         Velocity vector of satellite state data. If `None`, it is estimated from `xyz_pos`
 
     Returns
@@ -132,29 +132,29 @@ def orbit_fit(orbit_time: numpy.ndarray, xyz_pos: numpy.ndarray, xyz_vel: numpy.
     px = orbit_time - time0
 
     # fit position
-    cx = numpy.polynomial.chebyshev.chebfit(px, xyz_pos[:, 0], 7)
-    cy = numpy.polynomial.chebyshev.chebfit(px, xyz_pos[:, 1], 7)
-    cz = numpy.polynomial.chebyshev.chebfit(px, xyz_pos[:, 2], 7)
+    cx = np.polynomial.chebyshev.chebfit(px, xyz_pos[:, 0], 7)
+    cy = np.polynomial.chebyshev.chebfit(px, xyz_pos[:, 1], 7)
+    cz = np.polynomial.chebyshev.chebfit(px, xyz_pos[:, 2], 7)
 
     if xyz_vel is None:  # Doris does not return velocity state data --> we calculate it instead
-        cvx = numpy.polynomial.chebyshev.chebder(cx)
-        cvy = numpy.polynomial.chebyshev.chebder(cy)
-        cvz = numpy.polynomial.chebyshev.chebder(cz)
+        cvx = np.polynomial.chebyshev.chebder(cx)
+        cvy = np.polynomial.chebyshev.chebder(cy)
+        cvz = np.polynomial.chebyshev.chebder(cz)
     else:
         # fit velocity
-        cvx = numpy.polynomial.chebyshev.chebfit(px, xyz_vel[:, 0], 7)
-        cvy = numpy.polynomial.chebyshev.chebfit(px, xyz_vel[:, 1], 7)
-        cvz = numpy.polynomial.chebyshev.chebfit(px, xyz_vel[:, 2], 7)
+        cvx = np.polynomial.chebyshev.chebfit(px, xyz_vel[:, 0], 7)
+        cvy = np.polynomial.chebyshev.chebfit(px, xyz_vel[:, 1], 7)
+        cvz = np.polynomial.chebyshev.chebfit(px, xyz_vel[:, 2], 7)
 
     # fit acceleration
-    cax = numpy.polynomial.chebyshev.chebder(cvx)
-    cay = numpy.polynomial.chebyshev.chebder(cvy)
-    caz = numpy.polynomial.chebyshev.chebder(cvz)
+    cax = np.polynomial.chebyshev.chebder(cvx)
+    cay = np.polynomial.chebyshev.chebder(cvy)
+    caz = np.polynomial.chebyshev.chebder(cvz)
 
     return OrbitFit(time0, cx, cy, cz, cvx, cvy, cvz, cax, cay, caz)
 
 
-def orbit_eval(orbit: OrbitFit, azimuth_time: numpy.ndarray) -> tuple[numpy.ndarray, numpy.ndarray]:
+def orbit_eval(orbit: OrbitFit, azimuth_time: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     """Evaluate the orbit state vector of `orbit_fit`.
 
     Evaluate orbit state vector (XYZ) at given azimuth time using fitted Chebyshev
@@ -164,7 +164,7 @@ def orbit_eval(orbit: OrbitFit, azimuth_time: numpy.ndarray) -> tuple[numpy.ndar
     ----------
     orbit: collections.namedtuple
         Orbit fit instance generated by 'orbit_fit' function.
-    azimuth_time: numpy.ndarray
+    azimuth_time: np.ndarray
         Azimuth time in seconds from start of the day.
 
     Returns
@@ -183,10 +183,10 @@ def orbit_eval(orbit: OrbitFit, azimuth_time: numpy.ndarray) -> tuple[numpy.ndar
     vel_y = chebval(azimuth_time - orbit.time0, orbit.cvy)
     vel_z = chebval(azimuth_time - orbit.time0, orbit.cvz)
 
-    return numpy.array([x, y, z]).squeeze(), numpy.array([vel_x, vel_y, vel_z]).squeeze()
+    return np.column_stack((x, y, z)), np.column_stack((vel_x, vel_y, vel_z))
 
 
-def xyz_to_topocentric(xyz: numpy.ndarray, sat_xyz: numpy.ndarray) -> numpy.ndarray:
+def xyz_to_topocentric(xyz: np.ndarray, sat_xyz: np.ndarray) -> np.ndarray:
     """Transform XYZ coordinates to topocentric coordinates (incidence, azimuth, distance).
 
     Calculate the topocentric coordinates (incidence, azimuth angle, distance) from
@@ -194,42 +194,42 @@ def xyz_to_topocentric(xyz: numpy.ndarray, sat_xyz: numpy.ndarray) -> numpy.ndar
 
     Parameters
     ----------
-    xyz: numpy.ndarray
+    xyz: np.ndarray
         x, y, z Cartesian geocentric coordinates of the topocenter in metres.
-    sat_xyz: numpy.ndarray
+    sat_xyz: np.ndarray
         x, y, z Cartesian geocentric coordinates of the satellite in metres.
 
     Returns
     -------
-    numpy.ndarray
+    np.ndarray
         Array of incidence angle, azimuth angle (measured from north), in radians,
         and distance, measured in meteres
 
     """
     dx = sat_xyz - xyz
     latlonh = xyz_to_latlonh(xyz)
+    latlonh = np.column_stack((np.deg2rad(latlonh[:, :2]), latlonh[:, 2]))
 
     if xyz.ndim < 2:
-        dx = dx[:, None]
-        latlonh = latlonh[:, None]
+        dx = dx[None, :]
+        latlonh = latlonh[None, :]
 
-    normal = numpy.array(
-        [
-            numpy.cos(latlonh[0, :]) * numpy.cos(latlonh[1, :]),
-            numpy.cos(latlonh[0, :]) * numpy.sin(latlonh[1, :]),
-            numpy.sin(latlonh[0, :]),
-        ]
+    normal = np.column_stack(
+        (
+            np.cos(latlonh[:, 0]) * np.cos(latlonh[:, 1]),
+            np.cos(latlonh[:, 0]) * np.sin(latlonh[:, 1]),
+            np.sin(latlonh[:, 0]),
+        )
     )
 
-    ip = normal[0, :] * dx[0, :] + normal[1, :] * dx[1, :] + normal[2, :] * dx[2, :]
+    ip = np.sum(normal * dx, axis=1)
+    distance = np.linalg.norm(dx, axis=1)
+    incidence = np.arccos(ip / distance)
+    azimuth_angle = np.arctan2(-normal[:, 1] * dx[:, 0] + normal[:, 0] * dx[:, 1], ip * -normal[:, 2] + dx[:, 2])
+    return np.column_stack((incidence, azimuth_angle, distance))
 
-    distance = numpy.sqrt(numpy.sum(numpy.power(dx, 2), axis=0))
-    incidence = numpy.arccos(ip / distance)
-    azimuth_angle = numpy.arctan2(-normal[1, :] * dx[0, :] + normal[0, :] * dx[1, :], ip * -normal[2, :] + dx[2, :])
-    return numpy.array([incidence, azimuth_angle, distance]).squeeze()
 
-
-def latlonh_to_radar(latlonh: numpy.ndarray, metadata: dict) -> tuple[numpy.ndarray, numpy.ndarray, numpy.ndarray]:
+def latlonh_to_radar(latlonh: np.ndarray, metadata: dict) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Transform WGS84 coordinates to radar coordinates (azimuth, range).
 
     Transformation of ellipsoidal geodetic coordinates to radar coordinates
@@ -237,7 +237,7 @@ def latlonh_to_radar(latlonh: numpy.ndarray, metadata: dict) -> tuple[numpy.ndar
 
     Parameters
     ----------
-    latlonh: numpy.ndarray
+    latlonh: np.ndarray
         Ellipsoidal geodetic coordinates (latitude, longitude, ellipsoidal height)
         in radians and meters.
     metadata: dict
@@ -261,7 +261,7 @@ def latlonh_to_radar(latlonh: numpy.ndarray, metadata: dict) -> tuple[numpy.ndar
     return time_to_radar(azimuth_time, range_time, metadata_validated)
 
 
-def latlonh_to_radar_vec(latlonh: numpy.ndarray, metadata: dict) -> tuple[numpy.ndarray, numpy.ndarray, numpy.ndarray]:
+def latlonh_to_radar_vec(latlonh: np.ndarray, metadata: dict) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Transform WGS84 coordinates to radar coordinates (azimuth, range) in vectorized format.
 
     Transformation of ellipsoidal geodetic coordinates to radar coordinates
@@ -269,7 +269,7 @@ def latlonh_to_radar_vec(latlonh: numpy.ndarray, metadata: dict) -> tuple[numpy.
 
     Parameters
     ----------
-    latlonh: numpy.ndarray
+    latlonh: np.ndarray
         Ellipsoidal geodetic coordinates (latitude, longitude, ellipsoidal height)
         in radians and meters.
     metadata: dict
@@ -294,8 +294,8 @@ def latlonh_to_radar_vec(latlonh: numpy.ndarray, metadata: dict) -> tuple[numpy.
 
 
 def xyz_to_time(
-    xyz: numpy.ndarray, metadata: dict, maxiter: int = 10, criter: float = 1e-10
-) -> tuple[numpy.ndarray, numpy.ndarray, numpy.ndarray]:
+    xyz: np.ndarray, metadata: dict, maxiter: int = 10, criter: float = 1e-10
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Transform ECEF coordinates to radar time coordinates (azimuth time, range time).
 
     Return azimuth time, range time and satellite vector for a target given in geocentric
@@ -303,8 +303,8 @@ def xyz_to_time(
 
     Parameters
     ----------
-    xyz: numpy.ndarray
-        ECEF coordinates (x, y, z) in meters.
+    xyz: np.ndarray
+        ECEF coordinates (x, y, z) in meters, shape (N, 3).
     metadata: dict
         Image metadata, at least `orbit_time`, `orbit_position`, `orbit_velocity`, `first_azimuth_time`,
         `number_of_rows` and `pulse_repetition_frequency`
@@ -316,7 +316,7 @@ def xyz_to_time(
     Returns
     -------
     tuple
-        (azimuth time, range time (two-way), satellite vector)
+        (azimuth time, range time (two-way), satellite vector (N, 3))
 
     """
     orbit = orbit_fit(
@@ -327,18 +327,22 @@ def xyz_to_time(
 
     # initial value for azimuth time:
     t0 = seconds_of_day(metadata["first_azimuth_time"])
-    t0 += (numpy.round(metadata["number_of_rows"] / 2) - 1) / metadata["pulse_repetition_frequency"]
+    t0 += (np.round(metadata["azimuth0"] + metadata["number_of_rows"] / 2) - 1) / metadata["pulse_repetition_frequency"]
 
-    if xyz.ndim < 2:
-        xyz = xyz[:, None]
+    xyz = np.asarray(xyz)
+    if xyz.ndim == 1:
+        xyz = xyz[None, :]
+
+    if xyz.ndim != 2 or xyz.shape[1] != 3:
+        raise ValueError(f"xyz must have shape (N, 3), got {xyz.shape}")
 
     # loop through points
-    idx = 0
-    t_azimuth = numpy.empty((xyz.shape[1]), dtype=datetime.datetime)
-    t_range = numpy.empty((xyz.shape[1],))
-    sat_xyz = numpy.empty_like(xyz)
+    n_points = xyz.shape[0]
+    t_azimuth = np.empty(n_points, dtype=datetime.datetime)
+    t_range = np.empty(n_points)
+    sat_xyz = np.empty((n_points, 3))
 
-    for coord in xyz.T:
+    for idx, coord in enumerate(xyz):
         i = 1
         while i < maxiter:
             dx = coord[0] - chebval(t0 - orbit.time0, orbit.cx)
@@ -358,7 +362,7 @@ def xyz_to_time(
 
             t0 = t0 + dt
 
-            if numpy.abs(dt) < criter:
+            if np.abs(dt) < criter:
                 break
             if i >= maxiter:
                 logger.warning("Warning, range-Doppler solution didn't converge!")
@@ -369,21 +373,21 @@ def xyz_to_time(
         x_sat = chebval(t0 - orbit.time0, orbit.cx)
         y_sat = chebval(t0 - orbit.time0, orbit.cy)
         z_sat = chebval(t0 - orbit.time0, orbit.cz)
-        sat_xyz[:, idx] = numpy.array([x_sat, y_sat, z_sat])
+        sat_xyz[idx] = np.array([x_sat, y_sat, z_sat])
 
-        t_range[idx] = (numpy.sqrt(numpy.sum(numpy.power(coord - sat_xyz[:, idx], 2))) / SPEED_OF_LIGHT) * 2  # 2-way!
-        t_azimuth[idx] = metadata["first_azimuth_time"].replace(
-            hour=0, minute=0, second=0, microsecond=0
-        ) + datetime.timedelta(seconds=t0)
+        t_range[idx] = (np.linalg.norm(coord - sat_xyz[idx]) / SPEED_OF_LIGHT) * 2  # 2-way!
+        first_azimuth_time = metadata["first_azimuth_time"]
+        first_azimuth_time = first_azimuth_time.astype("datetime64[us]").astype(datetime.datetime)
+        t_azimuth[idx] = first_azimuth_time.replace(hour=0, minute=0, second=0, microsecond=0) + datetime.timedelta(
+            seconds=t0
+        )
 
-        idx += 1
-
-    return t_azimuth, t_range, sat_xyz.squeeze()
+    return t_azimuth, t_range, sat_xyz
 
 
 def xyz_to_time_vec(
-    xyz: numpy.ndarray, metadata: dict, maxiter: int = 10, criter: float = 1e-10
-) -> tuple[numpy.ndarray, numpy.ndarray, numpy.ndarray]:
+    xyz: np.ndarray, metadata: dict, maxiter: int = 10, criter: float = 1e-10
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Transform ECEF coordinates to radar time coordinates (azimuth time, range time) in a vectorized manner.
 
     Return azimuth time, range time and satellite vector for a target given in geocentric
@@ -391,8 +395,8 @@ def xyz_to_time_vec(
 
     Parameters
     ----------
-    xyz: numpy.ndarray
-        ECEF coordinates (x, y, z) in meters. Shape (3,) or (3, N).
+    xyz: np.ndarray
+        ECEF coordinates (x, y, z) in meters. Shape ( , 3) or (N, 3).
     metadata: dict
         Image metadata, at least `orbit_time`, `orbit_position`, `orbit_velocity`, `first_azimuth_time`,
         `number_of_rows` and `pulse_repetition_frequency`
@@ -408,7 +412,7 @@ def xyz_to_time_vec(
 
         - t_azimuth: 1D array of Python datetimes, shape (N,)
         - t_range:   1D float array, shape (N,)
-        - sat_xyz:   (3,) for N=1, or (3, N) for N>1 (like original .squeeze() behavior)
+        - sat_xyz:   ( , 3) for N=1, or (N, 3) for N>1
     """
     orbit = orbit_fit(
         metadata["orbit_time"],
@@ -417,17 +421,17 @@ def xyz_to_time_vec(
     )
 
     t0 = seconds_of_day(metadata["first_azimuth_time"])
-    t0 += (numpy.round(metadata["number_of_rows"] / 2) - 1) / metadata["pulse_repetition_frequency"]
+    t0 += (np.round(metadata["azimuth0"] + metadata["number_of_rows"] / 2) - 1) / metadata["pulse_repetition_frequency"]
 
-    xyz = numpy.asarray(xyz)
+    xyz = np.asarray(xyz)
     if xyz.ndim == 1:
-        xyz = xyz[:, None]
-    elif xyz.ndim != 2 or xyz.shape[0] != 3:
-        raise ValueError("xyz must have shape (3,) or (3, N)")
+        xyz = xyz[None, :]
+    elif xyz.ndim != 2 or xyz.shape[1] != 3:
+        raise ValueError("xyz must have shape ( , 3) or (N, 3)")
 
-    N = xyz.shape[1]
+    N = xyz.shape[0]
 
-    t = numpy.full(N, t0, dtype=float)
+    t = np.full(N, t0, dtype=float)
 
     # Newton iterations (vectorized over all points)
     for _ in range(maxiter):
@@ -447,9 +451,9 @@ def xyz_to_time_vec(
         az = chebval(tau, orbit.caz)
 
         # Offsets target - satellite (shape (N,))
-        dx = xyz[0, :] - x_sat
-        dy = xyz[1, :] - y_sat
-        dz = xyz[2, :] - z_sat
+        dx = xyz[:, 0] - x_sat
+        dy = xyz[:, 1] - y_sat
+        dz = xyz[:, 2] - z_sat
 
         # Inverse range-Doppler solution (vectorized)
         num = -(vx * dx + vy * dy + vz * dz)
@@ -459,7 +463,7 @@ def xyz_to_time_vec(
 
         t = t + dt
 
-        if numpy.max(numpy.abs(dt)) < criter:
+        if np.max(np.abs(dt)) < criter:
             break
     else:
         logger.warning("Warning, range-Doppler solution didn't fully converge for all points!")
@@ -470,28 +474,29 @@ def xyz_to_time_vec(
     y_sat = chebval(tau, orbit.cy)
     z_sat = chebval(tau, orbit.cz)
 
-    sat_xyz = numpy.vstack((x_sat, y_sat, z_sat))
+    sat_xyz = np.column_stack((x_sat, y_sat, z_sat))
 
     # Two-way range time
     diff = xyz - sat_xyz
-    ranges = numpy.sqrt(numpy.sum(diff**2, axis=0))
+    ranges = np.linalg.norm(diff, axis=1)
     t_range = 2.0 * ranges / SPEED_OF_LIGHT
 
+    # Convert np.datetime64 to Python datetime
+    first_azimuth_time = metadata["first_azimuth_time"]
+    first_azimuth_time = first_azimuth_time.astype("datetime64[us]").astype(datetime.datetime)
+    day_start = first_azimuth_time.replace(hour=0, minute=0, second=0, microsecond=0)
+
     # Azimuth times as a 1D array of Python datetime objects
-    day_start = metadata["first_azimuth_time"].replace(hour=0, minute=0, second=0, microsecond=0)
-    t_azimuth = numpy.array(
+    # day_start = metadata["first_azimuth_time"].replace(hour=0, minute=0, second=0, microsecond=0)
+    t_azimuth = np.array(
         [day_start + datetime.timedelta(seconds=float(sec)) for sec in t],
         dtype=object,
     )
 
-    sat_xyz_out = sat_xyz.squeeze()
-
-    return t_azimuth, t_range, sat_xyz_out
+    return t_azimuth, t_range, sat_xyz
 
 
-def time_to_radar(
-    azimuth_time: datetime.datetime, range_time: float, metadata: dict
-) -> tuple[numpy.ndarray, numpy.ndarray]:
+def time_to_radar(azimuth_time: datetime.datetime, range_time: float, metadata: dict) -> tuple[np.ndarray, np.ndarray]:
     """Convert Radar time representation to radar coordinates (azimuth, range).
 
     Return radar coordinates (azimuth,range) in pixels from time representation.
@@ -512,7 +517,7 @@ def time_to_radar(
         Radar coordinates (azimuth, range) in decimal pixels.
 
     """
-    azimuth_coord = metadata["pulse_repetition_frequency"] * numpy.array(
+    azimuth_coord = metadata["pulse_repetition_frequency"] * np.array(
         [(az - metadata["first_azimuth_time"]).total_seconds() for az in azimuth_time]
     )
     range_coord = metadata["range_sampling_rate"] * (range_time - metadata["first_range_time"])
@@ -520,19 +525,19 @@ def time_to_radar(
 
 
 def radar_to_time(
-    azimuth_coords: numpy.ndarray,
-    range_coords: numpy.ndarray,
+    azimuth_coords: np.ndarray,
+    range_coords: np.ndarray,
     metadata: dict,
-) -> tuple[numpy.ndarray, numpy.ndarray]:
+) -> tuple[np.ndarray, np.ndarray]:
     """Convert radar coordinates (azimuth, range) to Radar time representation.
 
     Return time representation of radar coordinates from pixels (azimuth, range).
 
     Parameters
     ----------
-    azimuth_coords: numpy.ndarray
+    azimuth_coords: np.ndarray
         Azimuth pixel coordinates.
-    range_coords: numpy.ndarray
+    range_coords: np.ndarray
         Range pixel coordinates.
     metadata: dict
         Image metadata, at least `pulse_repetition_frequency`, `first_azimuth_time`, `range_sampling_rate`,
@@ -544,7 +549,7 @@ def radar_to_time(
         Time radar coordinates, azimuth as datetime.datetime and range in 2-way seconds.
 
     """
-    azimuth_time = metadata["first_azimuth_time"] + numpy.array(
+    azimuth_time = metadata["first_azimuth_time"] + np.array(
         azimuth_coords / metadata["pulse_repetition_frequency"] * 1e9,
         dtype="timedelta64[ns]",
     )
@@ -553,23 +558,23 @@ def radar_to_time(
 
 
 def radar_to_xyz(
-    azimuth_coords: numpy.ndarray,
-    range_coords: numpy.ndarray,
-    elevation: numpy.ndarray,
+    azimuth_coords: np.ndarray,
+    range_coords: np.ndarray,
+    elevation: np.ndarray,
     metadata: dict,
     return_satellite_vector: bool = False,
-) -> numpy.ndarray | tuple[numpy.ndarray, numpy.ndarray]:
+) -> np.ndarray | tuple[np.ndarray, np.ndarray]:
     """Convert radar coordinates (azimuth, range) to ECEF XYZ Cartesian coordinates.
 
     Transformation from radar coordinates to geocentric Cartesian coordinates (XYZ).
 
     Parameters
     ----------
-    azimuth_coords: numpy.ndarray
+    azimuth_coords: np.ndarray
         Azimuth pixel radar coordinates.
-    range_coords: numpy.ndarray
+    range_coords: np.ndarray
         Range pixel radar coordinates.
-    elevation: numpy.ndarray
+    elevation: np.ndarray
         Ellipsoidal elevation.
     metadata: dict
         Image metadata, at least `scene_centre_longitude`, `scene_centre_latitude`, `orbit_time`, `orbit_position`,
@@ -579,7 +584,7 @@ def radar_to_xyz(
 
     Returns
     -------
-    numpy.ndarray, tuple
+    np.ndarray, tuple
         Return geocentric Cartesian coordinates (XYZ) as a single array or as a tuple
         with satellite state vector (Optional).
 
@@ -590,12 +595,12 @@ def radar_to_xyz(
     criter = 1e-6
 
     # initialize iteration for scene center:
-    center_lat = metadata["scene_centre_latitude"] / 180 * numpy.pi
-    center_lon = metadata["scene_centre_longitude"] / 180 * numpy.pi
-    center_N = WGS84.semi_major_metre / numpy.sqrt(1 - e2 * (numpy.sin(center_lat) ** 2))
-    center_X = (center_N + numpy.mean(elevation)) * numpy.cos(center_lat) * numpy.cos(center_lon)
-    center_Y = (center_N + numpy.mean(elevation)) * numpy.cos(center_lat) * numpy.sin(center_lon)
-    center_Z = (center_N + numpy.mean(elevation) - e2 * center_N) * numpy.sin(center_lat)
+    center_lat = metadata["scene_centre_latitude"] / 180 * np.pi
+    center_lon = metadata["scene_centre_longitude"] / 180 * np.pi
+    center_N = WGS84.semi_major_metre / np.sqrt(1 - e2 * (np.sin(center_lat) ** 2))
+    center_X = (center_N + np.mean(elevation)) * np.cos(center_lat) * np.cos(center_lon)
+    center_Y = (center_N + np.mean(elevation)) * np.cos(center_lat) * np.sin(center_lon)
+    center_Z = (center_N + np.mean(elevation) - e2 * center_N) * np.sin(center_lat)
 
     t_azimuth, t_range = radar_to_time(azimuth_coords, range_coords, metadata)
     orbit = orbit_fit(
@@ -603,18 +608,18 @@ def radar_to_xyz(
         metadata["orbit_position"],
         metadata["orbit_velocity"],
     )
-    t_azimuth = numpy.array([seconds_of_day(t) for t in t_azimuth])
+    t_azimuth = np.array([seconds_of_day(t) for t in t_azimuth])
     sat_xyz, sat_vel = orbit_eval(orbit, t_azimuth)
 
     if sat_xyz.ndim < 2:
-        sat_xyz = sat_xyz[:, None]
-        sat_vel = sat_vel[:, None]
+        sat_xyz = sat_xyz[None, :]
+        sat_vel = sat_vel[None, :]
 
-    xyz = numpy.empty(sat_xyz.shape)
+    xyz = np.empty(sat_xyz.shape)
 
     # loop through points:
     idx = 0
-    for sat, vel, h, t in zip(sat_xyz.T, sat_vel.T, elevation, t_range, strict=False):
+    for sat, vel, h, t in zip(sat_xyz, sat_vel, elevation, t_range, strict=False):
         x = center_X.copy()
         y = center_Y.copy()
         z = center_Z.copy()
@@ -624,18 +629,18 @@ def radar_to_xyz(
             dx = x - sat[0]
             dy = y - sat[1]
             dz = z - sat[2]
-            eq = -1 * numpy.array(
+            eq = -1 * np.array(
                 [
                     vel[0] * dx + vel[1] * dy + vel[2] * dz,
                     dx**2 + dy**2 + dz**2 - (SPEED_OF_LIGHT * t / 2) ** 2,
                     (x**2 + y**2) / ((WGS84.semi_major_metre + h) ** 2) + (z / (WGS84.semi_minor_metre + h)) ** 2 - 1,
                 ]
             )
-            design = numpy.array(
+            design = np.array(
                 [
                     vel,
-                    2 * numpy.array([dx, dy, dz]),
-                    numpy.array(
+                    2 * np.array([dx, dy, dz]),
+                    np.array(
                         [
                             2 * x / ((WGS84.semi_major_metre + h) ** 2),
                             2 * y / ((WGS84.semi_major_metre + h) ** 2),
@@ -645,12 +650,12 @@ def radar_to_xyz(
                 ]
             )
 
-            sol = numpy.linalg.solve(design, eq)
+            sol = np.linalg.solve(design, eq)
             x += sol[0]
             y += sol[1]
             z += sol[2]
 
-            if numpy.any(numpy.abs(sol) > criter):
+            if np.any(np.abs(sol) > criter):
                 if i < maxiter:
                     i += 1
                     continue
@@ -658,30 +663,30 @@ def radar_to_xyz(
                     logger.warning(f"radar_to_xyz did not converge after {maxiter} iterations!")
             else:
                 break
-        xyz[:, idx] = numpy.array([x, y, z])
+        xyz[idx] = np.array([x, y, z])
         idx += 1
 
     if return_satellite_vector:
-        return xyz.squeeze(), sat_xyz.squeeze()
+        return xyz, sat_xyz
 
-    return xyz.squeeze()
+    return xyz
 
 
 def radar_to_latlonh(
-    azimuth_coords: numpy.ndarray,
-    range_coords: numpy.ndarray,
-    elevation: numpy.ndarray,
+    azimuth_coords: np.ndarray,
+    range_coords: np.ndarray,
+    elevation: np.ndarray,
     metadata: dict,
-) -> numpy.ndarray:
+) -> np.ndarray:
     """Convert radar coordinates (azimuth, range) to WGS84 Lat/lon/h coordinates.
 
     Parameters
     ----------
-    azimuth_coords: numpy.ndarray
+    azimuth_coords: np.ndarray
         Azimuth pixel radar coordinates.
-    range_coords: numpy.ndarray
+    range_coords: np.ndarray
         Range pixel radar coordinates.
-    elevation: numpy.ndarray
+    elevation: np.ndarray
         Ellipsoidal elevation.
     metadata: dict
         Image metadata, at least `scene_centre_longitude`, `scene_centre_latitude`,
@@ -690,13 +695,13 @@ def radar_to_latlonh(
 
     Returns
     -------
-    numpy.ndarray, tuple
+    np.ndarray, tuple
         Return latitude/longitude/height coordinates
 
     """
     metadata_validated = validate_geocoding_metadata(metadata, mode="radar_to_latlonh", orbit_required=True)
     xyz = radar_to_xyz(azimuth_coords, range_coords, elevation, metadata_validated, return_satellite_vector=False)
-    latlonh = xyz_to_latlonh(xyz.T)
+    latlonh = xyz_to_latlonh(xyz)
     return latlonh
 
 
@@ -726,12 +731,12 @@ def validate_geocoding_metadata(
     assert mode in VALIDATION_NONORBIT_KEYS.keys(), f"Unknown mode {mode}, known are {VALIDATION_NONORBIT_KEYS.keys()}"
     for key in VALIDATION_NONORBIT_KEYS[mode]:
         if key == "first_range_time":
-            if metadata.get(key) is None: # if first_range_time missing or None
+            if metadata.get(key) is None:  # if first_range_time missing or None
                 assert "first_range_time_burstwise" in metadata.keys(), (
                     "first_range_time is missing from metadata and cannot be reproduced from "
                     "first_range_time_burstwise, cannot proceed!"
                 )
-                metadata["first_range_time"] = min(numpy.array(metadata["first_range_time_burstwise"]).flatten())
+                metadata["first_range_time"] = min(np.array(metadata["first_range_time_burstwise"]).flatten())
         assert key in metadata.keys(), f"Key {key} is missing from metadata, cannot proceed!"
 
     if orbit_required:
@@ -753,3 +758,167 @@ def validate_geocoding_metadata(
             metadata["orbit_velocity"] = None  # this one can be reconstructed when necessary
 
     return metadata
+
+
+def angle(A: np.ndarray, B: np.ndarray) -> np.ndarray:
+    """Calculate angles between corresponding vectors in A and B.
+
+    Parameters
+    ----------
+    A, B : np.ndarray
+        Arrays of shape (N, 3).
+
+    Returns
+    -------
+    np.ndarray
+        Angles in radians, shape (N,).
+    """
+    A = np.asarray(A)
+    B = np.asarray(B)
+
+    if A.shape != B.shape or A.ndim != 2 or A.shape[1] != 3:
+        raise ValueError("A and B must have the same shape (N, 3).")
+
+    dot = np.sum(A * B, axis=1)
+    norm_A = np.linalg.norm(A, axis=1)
+    norm_B = np.linalg.norm(B, axis=1)
+
+    cos_angle = dot / (norm_A * norm_B)
+    cos_angle = np.clip(cos_angle, -1.0, 1.0)  # not needed for our angles?
+
+    return np.arccos(cos_angle)
+
+
+def compute_h2ph(
+    azimuth_coords: np.ndarray,
+    range_coords: np.ndarray,
+    elevation: np.ndarray,
+    metadata_m: dict,
+    metadata_d: dict,
+) -> np.ndarray:
+    """Compute Height-to-Phase (h2ph) factors.
+
+    Parameters
+    ----------
+    azimuth_coords: np.ndarray
+        Azimuth pixel radar coordinates.
+    range_coords: np.ndarray
+        Range pixel radar coordinates.
+    elevation: np.ndarray
+        Ellipsoidal elevation.
+    metadata_m : dict
+        Mother image metadata.
+    metadata_d : dict
+        Daughter image metadata.
+
+    Returns
+    -------
+    np.ndarray, tuple
+        Return h2ph factors
+
+    """
+    # h2ph = compute_ref_distance(azimuth_coords, range_coords, elevation + 0.5, metadata_m, metadata_d) -
+    # compute_ref_distance(azimuth_coords, range_coords, elevation - 0.5, metadata_m, metadata_d)
+    part1, _, _ = compute_ref_distance(azimuth_coords, range_coords, elevation + 0.5, metadata_m, metadata_d)
+
+    part2, _, _ = compute_ref_distance(azimuth_coords, range_coords, elevation - 0.5, metadata_m, metadata_d)
+
+    # h2ph = metadata_m_validated["wavelength"] / (-4 * np.pi) * (
+    # compute_ref_phase(azimuth_coords, range_coords, elevation + 0.5, metadata_m, metadata_d) -
+    # compute_ref_phase(azimuth_coords, range_coords, elevation - 0.5, metadata_m, metadata_d))
+
+    # return h2ph
+    return part1 - part2
+
+
+def compute_ref_distance(
+    azimuth_coords: np.ndarray,
+    range_coords: np.ndarray,
+    elevation: np.ndarray,
+    metadata_m: dict,
+    metadata_d: dict,
+) -> np.ndarray:
+    """Compute reference phase.
+
+    Parameters
+    ----------
+    azimuth_coords: np.ndarray
+        Azimuth pixel radar coordinates.
+    range_coords: np.ndarray
+        Range pixel radar coordinates.
+    elevation: np.ndarray
+        Ellipsoidal elevation.
+    metadata_m : dict
+        Mother image metadata.
+    metadata_d : dict
+        Daughter image metadata.
+
+    Returns
+    -------
+    np.ndarray, tuple
+        Return reference distance (1-way), incidence angle,
+        and topocentric coordinates.
+
+    """
+    # Validate metadata
+    metadata_m_validated = validate_geocoding_metadata(metadata_m, mode="radar_to_latlonh", orbit_required=True)
+    metadata_d_validated = validate_geocoding_metadata(metadata_d, mode="radar_to_latlonh", orbit_required=True)
+
+    # Get scatterer and mother satellite xyz positions
+    xyz, sat_xyz = radar_to_xyz(
+        azimuth_coords,
+        range_coords,
+        elevation,
+        metadata_m_validated,
+        return_satellite_vector=True,
+    )
+
+    # Mother satellite-to-target distance (one-way)
+    distance_m = np.linalg.norm(sat_xyz - xyz, axis=1)
+
+    # Mother range distance from radar timing
+    distance_m2 = SPEED_OF_LIGHT * (
+        metadata_m_validated["first_range_time"] / 2 + (range_coords / metadata_m_validated["range_sampling_rate"] / 2)
+    )
+
+    print(distance_m)
+    print(distance_m2)
+    print(xyz.shape)
+    print(sat_xyz.shape)
+
+    # Incidence and topocentric angles
+    inc_angle = angle(xyz, sat_xyz - xyz)
+    target_angles = xyz_to_topocentric(xyz, sat_xyz)
+
+    # Get daughter satellite positions and range times
+    # t_azimuth, t_range, sat_xyz_d = xyz_to_time_vec(
+    #    xyz, metadata_d_validated
+    # )
+    t_azimuth, t_range, sat_xyz_d = xyz_to_time(xyz, metadata_d_validated)
+
+    # Daughter satellite-to-target distance (one-way)
+    distance_d = SPEED_OF_LIGHT * t_range / 2
+
+    # return -4 * np.pi / metadata_m_validated["wavelength"] * (distance_m2 - distance_d)
+    return distance_m2 - distance_d, inc_angle, target_angles
+
+
+# reference_phase(
+#           line,
+#           pixel,
+#           height,
+#           self.__get_orbit_poly(None),
+#           self.__get_orbit_poly(date),
+#           self._distance_at_first_pixel(None),
+#           self._distance_between_pixels(None),
+#           *self._scene_center_latlon,
+#           self._wavelength,
+#           delta=delta,
+#       )
+
+# TODO:
+# - implement xyz2zas
+# - compare incidence angles
+# - different: correct Doris h2ph with inc_angle ratio. Same as sg solution?
+# - Find out how SNAP computes flat earth and topo
+# - check SLC phase via interferometric phase examples
